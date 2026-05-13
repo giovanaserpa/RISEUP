@@ -1,0 +1,1295 @@
+/*  VARIÁVEIS & RESET */
+:root {
+  /* Paleta de cores */
+  --cor-fundo: #080a14;
+  --cor-fundo-card: #0d1120;
+  --cor-fundo-card-alt: #121821;
+  --cor-borda: #1a2244;
+  --cor-borda-ativa: #fcfc30;
+  --cor-primaria: #465eff;
+  --cor-secundaria: #fcfc30;
+  --cor-perigo: #ff2d55;
+  --cor-hp: #39ff14;
+  --cor-def: #00cfff;
+  --cor-atk: #ff2d55;
+  --cor-gold: #ffd700;
+  --cor-silver: #c0c0c0;
+  --cor-bronze: #cd7f32;
+
+  /* Texto */
+  --cor-texto: #e2e8f0;
+  --cor-texto-dim: #748bad;
+  --cor-texto-brilho: #ffffff;
+
+  /* Tipografia */
+  --fonte-pixel: "Press Start 2P", monospace;
+  --fonte-terminal: "Fira Code", monospace;
+
+  /* Espaçamento */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 40px;
+
+  /* Bordas & Sombras */
+  --raio: 0px;
+  --borda: 2px solid var(--cor-borda);
+  --borda-neon: 2px solid var(--cor-primaria);
+  --sombra-neon: 0 0 4px var(--cor-primaria);
+  --sombra-card: 4px 4px 0px var(--cor-primaria);
+  --sombra-btn: 4px 4px 0px #24318a;
+
+  /* Transições */
+  --transicao: 0.12s ease;
+}
+
+/* Reset base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--fonte-terminal);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* Acessibilidade: skip link */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* --- 2. EFEITOS DE FUNDO --- */
+
+/* Linhas de scanline (efeito CRT) */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 100;
+  animation: scanMove 8s linear infinite;
+}
+
+@keyframes scanMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 40px;
+  }
+}
+
+/* Fundo com noise / gradiente */
+.glitch-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 20% 40%,
+      rgba(0, 229, 255, 0.04) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 80% at 80% 70%,
+      rgba(127, 255, 0, 0.03) 0%,
+      transparent 60%
+    );
+  pointer-events: none;
+  z-index: 0;
+  animation: pulseGlow 6s ease-in-out infinite alternate;
+}
+
+.erro-bg {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 50%,
+    rgba(255, 45, 85, 0.08) 0%,
+    transparent 60%
+  );
+}
+
+@keyframes pulseGlow {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- SISTEMA DE TELAS (SPA) --- */
+.tela {
+  display: none;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gap-lg);
+  z-index: 1;
+  background-color: var(--cor-fundo);
+  animation: fadeIn 0.25s ease;
+}
+
+.tela.ativa {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RODAPÉ DAS TELAS --- */
+.rodape-tela {
+  position: absolute;
+  bottom: var(--gap-md);
+  font-size: 0.6rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.15em;
+  font-family: var(--fonte-terminal);
+  text-transform: uppercase;
+}
+
+/* --- SEPARADOR --- */
+.separador {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cor-borda-ativa),
+    transparent
+  );
+  margin: var(--gap-md) 0;
+  opacity: 0.5;
+}
+
+/* --- TIPOGRAFIA GLOBAL --- */
+.titulo-jogo {
+  font-family: var(--fonte-pixel);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--cor-texto-brilho);
+  letter-spacing: 0.08em;
+  text-shadow: var(--sombra-neon);
+  line-height: 1.2;
+}
+
+.titulo-jogo .accent {
+  color: var(--cor-primaria);
+}
+
+.subtitulo {
+  font-size: 0.65rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: var(--gap-xs);
+  font-family: var(--fonte-terminal);
+}
+
+.titulo-tela {
+  font-family: var(--fonte-pixel);
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  color: var(--cor-primaria);
+  letter-spacing: 0.12em;
+  text-shadow: var(--sombra-neon);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.titulo-icone {
+  font-size: 1.4em;
+}
+
+/* --- BOTÕES --- */
+.btn {
+  font-family: var(--fonte-pixel);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  padding: var(--gap-sm) var(--gap-md);
+  border: var(--borda-neon);
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: all var(--transicao);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cor-primaria);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.15s ease;
+  z-index: -1;
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.btn-primario {
+  background: var(--cor-primaria);
+  color: var(--cor-fundo);
+  box-shadow: var(--sombra-btn);
+}
+
+.btn-primario:hover,
+.btn-primario:focus-visible {
+  background: var(--cor-texto-brilho);
+  border-color: var(--cor-texto-brilho);
+  transform: translateY(-2px);
+  box-shadow: 4px 6px 0px #24318a;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--cor-primaria);
+  box-shadow: var(--sombra-card);
+}
+
+.btn-secundario:hover,
+.btn-secundario:focus-visible {
+  color: var(--cor-fundo);
+  transform: translateY(-2px);
+  box-shadow: 4px 6px 0px #24318a;
+}
+
+.btn-danger {
+  background: var(--cor-perigo);
+  color: #ffffff;
+  border: 2px solid #ff2d55;
+  box-shadow: 4px 4px 0px #8a142b;
+}
+
+.btn-danger:hover,
+.btn-danger:focus-visible {
+  background: #8a142b;
+  color: var(--cor-texto-brilho);
+  border-color: #8a142b;
+  transform: translateY(-2px);
+}
+
+.btn-danger::before {
+  background: #aa1835;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Botões de menu maiores */
+.btn-menu {
+  width: 100%;
+  padding: var(--gap-md) var(--gap-lg);
+  font-size: 0.65rem;
+  justify-content: flex-start;
+}
+
+.btn-icone {
+  font-size: 1.1em;
+  min-width: 1.5em;
+}
+
+/* ── 8. TELA DE CADASTRO ─────────────────────────────────── */
+.card-cadastro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-md);
+  width: min(480px, 95vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow:
+    var(--sombra-neon),
+    8px 8px 0 var(--cor-borda);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
+}
+
+/* Cantos decorativos */
+.card-cadastro::before,
+.card-cadastro::after,
+.card-menu::before,
+.card-menu::after,
+.card-ranking::before,
+.card-ranking::after,
+.card-config::before,
+.card-config::after,
+.card-erro::before,
+.card-erro::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--cor-primaria);
+  border-style: solid;
+}
+
+.card-cadastro::before,
+.card-menu::before,
+.card-ranking::before,
+.card-config::before,
+.card-erro::before {
+  top: -2px;
+  left: -2px;
+  border-width: 2px 0 0 2px;
+}
+
+.card-cadastro::after,
+.card-menu::after,
+.card-ranking::after,
+.card-config::after,
+.card-erro::after {
+  bottom: -2px;
+  right: -2px;
+  border-width: 0 2px 2px 0;
+}
+
+.card-header {
+  text-align: center;
+}
+
+.boas-vindas {
+  font-family: var(--fonte-pixel);
+  font-size: 0.75rem;
+  color: var(--cor-secundaria);
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  text-shadow: 0 0 8px var(--cor-secundaria);
+}
+
+.icone-terminal {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Campo de input */
+.campo-grupo {
+  width: 100%;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.label-campo {
+  font-size: 0.6rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.15em;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  cursor: pointer;
+}
+
+.label-prefixo {
+  color: var(--cor-primaria);
+  font-family: var(--fonte-pixel);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-campo {
+  width: 100%;
+  background: rgba(0, 229, 255, 0.04);
+  border: var(--borda-neon);
+  border-radius: var(--raio);
+  color: var(--cor-texto-brilho);
+  font-family: var(--fonte-terminal);
+  font-size: 0.9rem;
+  padding: var(--gap-sm) var(--gap-md);
+  padding-right: var(--gap-lg);
+  letter-spacing: 0.08em;
+  outline: none;
+  transition: all var(--transicao);
+}
+
+.input-campo::placeholder {
+  color: var(--cor-texto-dim);
+}
+
+.input-campo:focus {
+  background: rgba(0, 229, 255, 0.08);
+  box-shadow: var(--sombra-neon);
+}
+
+.input-cursor {
+  position: absolute;
+  right: var(--gap-sm);
+  color: var(--cor-primaria);
+  font-weight: bold;
+  animation: blink 1s step-end infinite;
+}
+
+/* Botões cadastro */
+.botoes-cadastro {
+  display: flex;
+  gap: var(--gap-md);
+  width: 100%;
+  justify-content: space-between;
+}
+
+#bt-abortar {
+  font-size: small;
+  display: flex;
+  justify-content: center;
+  background: transparent;
+  font-family: var(--fonte-pixel);
+  color: var(--cor-texto-brilho);
+  border-color: transparent;
+  box-shadow: 4px 4px 0px transparent;
+}
+
+.botoes-cadastro .btn {
+  flex: 1;
+}
+
+.btn-sair-arena {
+  font-size: 0.45rem;
+  padding: var(--gap-xs) var(--gap-sm);
+  flex-shrink: 0;
+}
+
+/* Mensagem de erro do cadastro */
+.erro-campo {
+  display: none;
+  color: var(--cor-perigo);
+  font-size: 0.55rem;
+  font-family: var(--fonte-pixel);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+  text-shadow: 0 0 8px var(--cor-perigo);
+}
+
+/* ---  TELA INICIAL (MENU) --- */
+.card-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  width: min(500px, 95vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow:
+    var(--sombra-neon),
+    8px 8px 0 var(--cor-borda);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--gap-md);
+}
+
+.logo-container {
+  flex: 1;
+}
+
+.dados-jogador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.tag-jogador {
+  font-size: 0.5rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.2em;
+}
+
+.nome-jogador-display {
+  font-family: var(--fonte-pixel);
+  font-size: 0.6rem;
+  color: var(--cor-secundaria);
+  text-shadow: 0 0 6px var(--cor-secundaria);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+/* Wrapper voltar cadastro */
+.container-voltar {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Variante pequena de botão */
+.btn-pequeno {
+  font-size: 0.5rem;
+}
+
+/* Wrapper abortar missao */
+.container-abortar {
+  display: flex;
+  justify-content: center;
+}
+
+/* Texto de tela em construção */
+.texto-construcao {
+  font-size: 0.7rem;
+  color: var(--cor-texto-dim);
+  text-align: center;
+  letter-spacing: 0.15em;
+  padding: 24px 0;
+}
+
+/* ── 10. TELA DE CARREGAMENTO ────────────────────────────── */
+.card-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-lg);
+  width: min(500px, 95vw);
+  text-align: center;
+  z-index: 2;
+}
+
+.loading-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  color: var(--cor-texto);
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+  text-shadow: var(--sombra-neon);
+}
+
+.loading-titulo .accent {
+  color: var(--cor-primaria);
+}
+
+/* Barra de progresso */
+.barra-container {
+  width: 100%;
+  height: 18px;
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  position: relative;
+  overflow: hidden;
+}
+
+.barra-progresso {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--cor-primaria),
+    var(--cor-secundaria)
+  );
+  animation: carregarBarra 3s ease-in-out forwards;
+  transition: width 0.1s linear;
+}
+
+@keyframes carregarBarra {
+  0% {
+    width: 0%;
+  }
+  30% {
+    width: 35%;
+  }
+  60% {
+    width: 65%;
+  }
+  85% {
+    width: 88%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.barra-brilho {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    transparent 100%
+  );
+  animation: brilhoSlide 3s ease-in-out infinite;
+}
+
+@keyframes brilhoSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+
+.loading-status {
+  font-size: 0.65rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.2em;
+  animation: piscarStatus 2s ease-in-out infinite;
+}
+
+@keyframes piscarStatus {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ── 12. TELA DE RANKING ─────────────────────────────────── */
+.card-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  width: min(520px, 95vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow:
+    var(--sombra-neon),
+    8px 8px 0 var(--cor-borda);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.ranking-header {
+  text-align: center;
+}
+
+.lista-ranking {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: var(--gap-sm) var(--gap-md);
+  border: var(--borda);
+  background: rgba(0, 0, 0, 0.2);
+  transition: all var(--transicao);
+}
+
+.ranking-item:hover {
+  background: rgba(0, 229, 255, 0.04);
+  border-color: var(--cor-borda-ativa);
+  transform: translateX(4px);
+}
+
+.ranking-1 {
+  border-color: var(--cor-gold);
+}
+.ranking-2 {
+  border-color: var(--cor-silver);
+}
+.ranking-3 {
+  border-color: var(--cor-bronze);
+}
+
+.rank-pos {
+  font-family: var(--fonte-pixel);
+  font-size: 0.55rem;
+  color: var(--cor-texto-dim);
+  min-width: 2em;
+}
+
+.ranking-1 .rank-pos {
+  color: var(--cor-gold);
+  text-shadow: 0 0 8px var(--cor-gold);
+}
+.ranking-2 .rank-pos {
+  color: var(--cor-silver);
+}
+.ranking-3 .rank-pos {
+  color: var(--cor-bronze);
+}
+
+.rank-nome {
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--cor-texto);
+  letter-spacing: 0.1em;
+}
+
+.rank-score {
+  font-family: var(--fonte-pixel);
+  font-size: 0.55rem;
+  color: var(--cor-primaria);
+}
+
+.ranking-nav {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---13. TELA DE CONFIGURAÇÕES ---- */
+.card-config {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  width: min(460px, 95vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow:
+    var(--sombra-neon),
+    8px 8px 0 var(--cor-borda);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
+}
+
+.config-header {
+  text-align: center;
+}
+
+.config-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.btn-config {
+  width: 100%;
+  background: transparent;
+  color: var(--cor-texto);
+  border: var(--borda);
+  padding: var(--gap-md) var(--gap-lg);
+  font-family: var(--fonte-pixel);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  transition: all var(--transicao);
+  text-transform: uppercase;
+}
+
+.btn-config:hover,
+.btn-config:focus-visible {
+  background: rgba(0, 229, 255, 0.06);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+  transform: translateX(4px);
+}
+
+.btn-config:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+.config-icone {
+  font-size: 1.1em;
+  min-width: 1.5em;
+}
+
+.config-nav {
+  display: flex;
+  justify-content: center;
+}
+
+/* --- PAINEL DE ÁUDIO --- */
+/* Botão de áudio com seta indicadora */
+.btn-config-ativo {
+  position: relative;
+}
+
+.config-seta {
+  margin-left: auto;
+  font-size: 0.5rem;
+  color: var(--cor-texto-dim);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+/* Seta rotaciona quando aberto */
+.btn-config[aria-expanded="true"] .config-seta {
+  transform: rotate(180deg);
+  color: var(--cor-primaria);
+}
+
+/* Painel expansível */
+.painel-audio {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease;
+  /* Fica fora do gap normal da .config-opcoes */
+  margin-top: calc(-1 * var(--gap-sm));
+}
+
+.painel-audio.aberto {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Fieldset sem estilo padrão */
+.audio-grupo {
+  border: var(--borda);
+  border-top: 2px solid var(--cor-primaria);
+  padding: var(--gap-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  background: rgba(70, 94, 255, 0.04);
+}
+
+.audio-legend {
+  font-family: var(--fonte-pixel);
+  font-size: 0.4rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.25em;
+  padding: var(--gap-sm);
+}
+
+/* Linha de cada controle */
+.audio-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.audio-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+}
+
+.audio-label {
+  font-family: var(--fonte-pixel);
+  font-size: 0.45rem;
+  color: var(--cor-texto);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  cursor: default;
+}
+
+.audio-label span[aria-hidden] {
+  color: var(--cor-primaria);
+  font-size: 0.6em;
+}
+
+.audio-controles-direita {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  flex-shrink: 0;
+}
+
+/* Valor numérico do slider */
+.audio-valor {
+  font-family: var(--fonte-pixel);
+  font-size: 0.45rem;
+  color: var(--cor-secundaria);
+  min-width: 3em;
+  text-align: right;
+  text-shadow: 0 0 6px var(--cor-secundaria);
+  transition: color 0.2s ease;
+}
+
+.audio-valor.mutado {
+  color: var(--cor-texto-dim);
+  text-shadow: none;
+}
+
+/* Botão mudo (ícone) */
+.btn-mudo {
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: 0.8rem;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transicao);
+  border-radius: 0;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn-mudo:hover {
+  border-color: var(--cor-primaria);
+  background: rgba(70, 94, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.btn-mudo[aria-pressed="true"] {
+  border-color: var(--cor-perigo);
+  background: rgba(255, 45, 85, 0.1);
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.btn-mudo:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+/* Wrapper do slider com a faixa preenchida */
+.slider-wrapper {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* Faixa de fundo preenchida (simulada via div) */
+.slider-track-fill {
+  position: absolute;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--cor-primaria),
+    var(--cor-secundaria)
+  );
+  pointer-events: none;
+  transition: width 0.05s linear;
+  box-shadow: 0 0 6px rgba(70, 94, 255, 0.5);
+}
+
+/* O input range em si */
+.audio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--cor-borda);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  background: transparent; /* a faixa real é o .slider-track-fill */
+  border-bottom: 4px solid var(--cor-borda);
+}
+
+/* Thumb — bolinha/quadrado do slider */
+.audio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--cor-primaria);
+  border: 2px solid var(--cor-texto-brilho);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 0 0 6px var(--cor-primaria);
+  /* Quadrado no tema pixel */
+  border-radius: 0;
+  clip-path: none;
+}
+
+.audio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--cor-primaria);
+  border: 2px solid var(--cor-texto-brilho);
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: 0 0 6px var(--cor-primaria);
+}
+
+.audio-slider:hover::-webkit-slider-thumb,
+.audio-slider:focus::-webkit-slider-thumb {
+  background: var(--cor-secundaria);
+  box-shadow: 0 0 10px var(--cor-secundaria);
+  transform: scale(1.2);
+}
+
+.audio-slider:hover::-moz-range-thumb,
+.audio-slider:focus::-moz-range-thumb {
+  background: var(--cor-secundaria);
+  box-shadow: 0 0 10px var(--cor-secundaria);
+}
+
+/* Slider mutado */
+.audio-slider.mutado {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Separador interno do painel */
+.audio-separador {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cor-borda),
+    transparent
+  );
+}
+
+/* Rodapé do painel */
+.audio-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  flex-wrap: wrap;
+}
+
+.audio-status {
+  font-size: 0.55rem;
+  color: var(--cor-texto-dim);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  letter-spacing: 0.1em;
+}
+
+/* Ponto de status animado */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-ativo {
+  background: var(--cor-hp);
+  box-shadow: 0 0 6px var(--cor-hp);
+  animation: piscarStatus 2s ease-in-out infinite;
+}
+
+.status-mutado {
+  background: var(--cor-perigo);
+  box-shadow: 0 0 6px var(--cor-perigo);
+}
+
+/* Botão reset */
+.btn-reset-audio {
+  font-family: var(--fonte-pixel);
+  font-size: 0.4rem;
+  color: var(--cor-texto-dim);
+  background: transparent;
+  border: 1px solid var(--cor-borda);
+  padding: 4px 8px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all var(--transicao);
+  border-radius: 0;
+}
+
+.btn-reset-audio:hover {
+  color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+  text-shadow: 0 0 6px var(--cor-secundaria);
+}
+
+.btn-reset-audio:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+/* ── 14. TELA DE ERRO ────────────────────────────────────── */
+.card-erro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-lg);
+  width: min(480px, 95vw);
+  background: var(--cor-fundo-card);
+  border: 2px solid var(--cor-perigo);
+  box-shadow:
+    0 0 20px rgba(255, 45, 85, 0.2),
+    8px 8px 0 rgba(255, 45, 85, 0.3);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.card-erro::before,
+.card-erro::after {
+  border-color: var(--cor-perigo);
+}
+
+.erro-icone {
+  font-size: 3rem;
+  animation: erroShake 0.5s ease infinite alternate;
+  filter: drop-shadow(0 0 12px var(--cor-perigo));
+}
+
+@keyframes erroShake {
+  from {
+    transform: rotate(-3deg) scale(1);
+  }
+  to {
+    transform: rotate(3deg) scale(1.05);
+  }
+}
+
+.erro-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: clamp(0.6rem, 2vw, 0.9rem);
+  color: var(--cor-perigo);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 12px var(--cor-perigo);
+}
+
+.erro-mensagem {
+  font-size: 0.85rem;
+  color: var(--cor-texto-dim);
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+.erro-botoes {
+  display: flex;
+  gap: var(--gap-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---. RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+  .arena {
+    padding: var(--gap-md);
+    gap: var(--gap-sm);
+  }
+
+  .combatente {
+    width: clamp(130px, 38vw, 200px);
+    padding: var(--gap-sm);
+  }
+
+  .vs-texto {
+    font-size: 0.9rem;
+  }
+
+  .cartas-container {
+    gap: var(--gap-xs);
+  }
+
+  .carta {
+    width: clamp(65px, 20vw, 100px);
+    height: clamp(70px, 16vh, 95px);
+  }
+
+  .jogo-header {
+    padding: var(--gap-xs) var(--gap-md);
+  }
+
+  .menu-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dados-jogador {
+    align-items: flex-start;
+  }
+
+  .botoes-cadastro {
+    flex-direction: column;
+  }
+
+  .erro-botoes {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .erro-botoes .btn {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .titulo-jogo {
+    font-size: 1rem;
+  }
+
+  .card-cadastro,
+  .card-menu,
+  .card-ranking,
+  .card-config,
+  .card-erro {
+    padding: var(--gap-lg) var(--gap-md);
+  }
+}
