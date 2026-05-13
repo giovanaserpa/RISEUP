@@ -528,7 +528,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--gap-md);
-  width: min(500px, 95vw);
+  width: min(1200px, 95vw);
   background: var(--cor-fundo-card);
   border: var(--borda-neon);
   box-shadow:
@@ -1105,7 +1105,25 @@ body {
   );
 }
 
-/* Rodapé do painel */
+.personagem2{
+position:absolute;
+height: auto;
+background-size:contain;
+bottom: 120px;
+background-color: white;
+border-top-right-radius: 20%;
+ }
+
+ .personagem1{
+position:absolute;
+height: auto;
+background-size:contain;
+bottom: 120px;
+right: 10px;
+
+ }
+
+  /* Rodapé do painel */
 .audio-rodape {
   display: flex;
   align-items: center;
