@@ -1,6 +1,10 @@
-/*  VARIÁVEIS & RESET */
+/* =====================================================
+   DATA PLANET — STYLE.CSS
+   Inclui: reset, variáveis, telas, componentes, batalha
+   ===================================================== */
+
+/* ── 1. VARIÁVEIS & RESET ── */
 :root {
-  /* Paleta de cores */
   --cor-fundo: #080a14;
   --cor-fundo-card: #0d1120;
   --cor-fundo-card-alt: #121821;
@@ -16,35 +20,28 @@
   --cor-silver: #c0c0c0;
   --cor-bronze: #cd7f32;
 
-  /* Texto */
   --cor-texto: #e2e8f0;
   --cor-texto-dim: #748bad;
   --cor-texto-brilho: #ffffff;
 
-  /* Tipografia */
   --fonte-pixel: "Press Start 2P", monospace;
   --fonte-terminal: "Fira Code", monospace;
 
-  /* Espaçamento */
   --gap-xs: 4px;
   --gap-sm: 8px;
   --gap-md: 16px;
   --gap-lg: 24px;
   --gap-xl: 40px;
 
-  /* Bordas & Sombras */
   --raio: 0px;
   --borda: 2px solid var(--cor-borda);
   --borda-neon: 2px solid var(--cor-primaria);
   --sombra-neon: 0 0 4px var(--cor-primaria);
   --sombra-card: 4px 4px 0px var(--cor-primaria);
   --sombra-btn: 4px 4px 0px #24318a;
-
-  /* Transições */
   --transicao: 0.12s ease;
 }
 
-/* Reset base */
 *,
 *::before,
 *::after {
@@ -67,7 +64,6 @@ body {
   line-height: 1.6;
 }
 
-/* Acessibilidade: skip link */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -77,9 +73,7 @@ body {
   white-space: nowrap;
 }
 
-/* --- 2. EFEITOS DE FUNDO --- */
-
-/* Linhas de scanline (efeito CRT) */
+/* ── 2. EFEITOS DE FUNDO ── */
 .scanlines {
   position: fixed;
   inset: 0;
@@ -96,29 +90,16 @@ body {
 }
 
 @keyframes scanMove {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 0 40px;
-  }
+  from { background-position: 0 0; }
+  to   { background-position: 0 40px; }
 }
 
-/* Fundo com noise / gradiente */
 .glitch-bg {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(
-      ellipse 80% 60% at 20% 40%,
-      rgba(0, 229, 255, 0.04) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 60% 80% at 80% 70%,
-      rgba(127, 255, 0, 0.03) 0%,
-      transparent 60%
-    );
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(0,229,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 70%, rgba(127,255,0,0.03) 0%, transparent 60%);
   pointer-events: none;
   z-index: 0;
   animation: pulseGlow 6s ease-in-out infinite alternate;
@@ -133,15 +114,11 @@ body {
 }
 
 @keyframes pulseGlow {
-  from {
-    opacity: 0.6;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
 }
 
-/* --- SISTEMA DE TELAS (SPA) --- */
+/* ── 3. SISTEMA DE TELAS (SPA) ── */
 .tela {
   display: none;
   position: fixed;
@@ -160,17 +137,11 @@ body {
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* --- RODAPÉ DAS TELAS --- */
+/* ── 4. RODAPÉ DAS TELAS ── */
 .rodape-tela {
   position: absolute;
   bottom: var(--gap-md);
@@ -181,21 +152,16 @@ body {
   text-transform: uppercase;
 }
 
-/* --- SEPARADOR --- */
+/* ── 5. SEPARADOR ── */
 .separador {
   width: 100%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--cor-borda-ativa),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--cor-borda-ativa), transparent);
   margin: var(--gap-md) 0;
   opacity: 0.5;
 }
 
-/* --- TIPOGRAFIA GLOBAL --- */
+/* ── 6. TIPOGRAFIA GLOBAL ── */
 .titulo-jogo {
   font-family: var(--fonte-pixel);
   font-size: clamp(1.2rem, 3vw, 2rem);
@@ -233,7 +199,7 @@ body {
   font-size: 1.4em;
 }
 
-/* --- BOTÕES --- */
+/* ── 7. BOTÕES ── */
 .btn {
   font-family: var(--fonte-pixel);
   font-size: 0.55rem;
@@ -298,7 +264,7 @@ body {
 .btn-danger {
   background: var(--cor-perigo);
   color: #ffffff;
-  border: 2px solid #ff2d55;
+  border: 2px solid var(--cor-perigo);
   box-shadow: 4px 4px 0px #8a142b;
 }
 
@@ -323,7 +289,6 @@ body {
   transform: translateY(1px);
 }
 
-/* Botões de menu maiores */
 .btn-menu {
   width: 100%;
   padding: var(--gap-md) var(--gap-lg);
@@ -336,24 +301,11 @@ body {
   min-width: 1.5em;
 }
 
-/* ── 8. TELA DE CADASTRO ─────────────────────────────────── */
-.card-cadastro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap-md);
-  width: min(480px, 95vw);
-  background: var(--cor-fundo-card);
-  border: var(--borda-neon);
-  box-shadow:
-    var(--sombra-neon),
-    8px 8px 0 var(--cor-borda);
-  padding: var(--gap-xl) var(--gap-lg);
-  position: relative;
-  z-index: 2;
+.btn-pequeno {
+  font-size: 0.5rem;
 }
 
-/* Cantos decorativos */
+/* ── 8. CANTOS DECORATIVOS DOS CARDS ── */
 .card-cadastro::before,
 .card-cadastro::after,
 .card-menu::before,
@@ -363,7 +315,9 @@ body {
 .card-config::before,
 .card-config::after,
 .card-erro::before,
-.card-erro::after {
+.card-erro::after,
+.card-batalha::before,
+.card-batalha::after {
   content: "";
   position: absolute;
   width: 14px;
@@ -376,7 +330,8 @@ body {
 .card-menu::before,
 .card-ranking::before,
 .card-config::before,
-.card-erro::before {
+.card-erro::before,
+.card-batalha::before {
   top: -2px;
   left: -2px;
   border-width: 2px 0 0 2px;
@@ -386,10 +341,26 @@ body {
 .card-menu::after,
 .card-ranking::after,
 .card-config::after,
-.card-erro::after {
+.card-erro::after,
+.card-batalha::after {
   bottom: -2px;
   right: -2px;
   border-width: 0 2px 2px 0;
+}
+
+/* ── 9. TELA DE CADASTRO ── */
+.card-cadastro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-md);
+  width: min(480px, 95vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow: var(--sombra-neon), 8px 8px 0 var(--cor-borda);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
 }
 
 .card-header {
@@ -412,16 +383,10 @@ body {
 }
 
 @keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
-/* Campo de input */
 .campo-grupo {
   width: 100%;
   border: none;
@@ -483,7 +448,6 @@ body {
   animation: blink 1s step-end infinite;
 }
 
-/* Botões cadastro */
 .botoes-cadastro {
   display: flex;
   gap: var(--gap-md);
@@ -491,28 +455,10 @@ body {
   justify-content: space-between;
 }
 
-#bt-abortar {
-  font-size: small;
-  display: flex;
-  justify-content: center;
-  background: transparent;
-  font-family: var(--fonte-pixel);
-  color: var(--cor-texto-brilho);
-  border-color: transparent;
-  box-shadow: 4px 4px 0px transparent;
-}
-
 .botoes-cadastro .btn {
   flex: 1;
 }
 
-.btn-sair-arena {
-  font-size: 0.45rem;
-  padding: var(--gap-xs) var(--gap-sm);
-  flex-shrink: 0;
-}
-
-/* Mensagem de erro do cadastro */
 .erro-campo {
   display: none;
   color: var(--cor-perigo);
@@ -523,7 +469,7 @@ body {
   text-shadow: 0 0 8px var(--cor-perigo);
 }
 
-/* ---  TELA INICIAL (MENU) --- */
+/* ── 10. TELA INICIAL (MENU) ── */
 .card-menu {
   display: flex;
   flex-direction: column;
@@ -531,9 +477,7 @@ body {
   width: min(1200px, 95vw);
   background: var(--cor-fundo-card);
   border: var(--borda-neon);
-  box-shadow:
-    var(--sombra-neon),
-    8px 8px 0 var(--cor-borda);
+  box-shadow: var(--sombra-neon), 8px 8px 0 var(--cor-borda);
   padding: var(--gap-xl) var(--gap-lg);
   position: relative;
   z-index: 2;
@@ -580,33 +524,17 @@ body {
   gap: var(--gap-sm);
 }
 
-/* Wrapper voltar cadastro */
 .container-voltar {
   display: flex;
   justify-content: flex-start;
 }
 
-/* Variante pequena de botão */
-.btn-pequeno {
-  font-size: 0.5rem;
-}
-
-/* Wrapper abortar missao */
 .container-abortar {
   display: flex;
   justify-content: center;
 }
 
-/* Texto de tela em construção */
-.texto-construcao {
-  font-size: 0.7rem;
-  color: var(--cor-texto-dim);
-  text-align: center;
-  letter-spacing: 0.15em;
-  padding: 24px 0;
-}
-
-/* ── 10. TELA DE CARREGAMENTO ────────────────────────────── */
+/* ── 11. TELA DE CARREGAMENTO ── */
 .card-loading {
   display: flex;
   flex-direction: column;
@@ -630,7 +558,6 @@ body {
   color: var(--cor-primaria);
 }
 
-/* Barra de progresso */
 .barra-container {
   width: 100%;
   height: 18px;
@@ -643,52 +570,28 @@ body {
 .barra-progresso {
   height: 100%;
   width: 0%;
-  background: linear-gradient(
-    90deg,
-    var(--cor-primaria),
-    var(--cor-secundaria)
-  );
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
   animation: carregarBarra 3s ease-in-out forwards;
-  transition: width 0.1s linear;
 }
 
 @keyframes carregarBarra {
-  0% {
-    width: 0%;
-  }
-  30% {
-    width: 35%;
-  }
-  60% {
-    width: 65%;
-  }
-  85% {
-    width: 88%;
-  }
-  100% {
-    width: 100%;
-  }
+  0%   { width: 0%; }
+  30%  { width: 35%; }
+  60%  { width: 65%; }
+  85%  { width: 88%; }
+  100% { width: 100%; }
 }
 
 .barra-brilho {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 60%,
-    rgba(255, 255, 255, 0.15) 80%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 60%, rgba(255,255,255,0.15) 80%, transparent 100%);
   animation: brilhoSlide 3s ease-in-out infinite;
 }
 
 @keyframes brilhoSlide {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(200%);
-  }
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(200%); }
 }
 
 .loading-status {
@@ -699,16 +602,11 @@ body {
 }
 
 @keyframes piscarStatus {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
-  }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
 }
 
-/* ── 12. TELA DE RANKING ─────────────────────────────────── */
+/* ── 12. TELA DE RANKING ── */
 .card-ranking {
   display: flex;
   flex-direction: column;
@@ -716,9 +614,7 @@ body {
   width: min(520px, 95vw);
   background: var(--cor-fundo-card);
   border: var(--borda-neon);
-  box-shadow:
-    var(--sombra-neon),
-    8px 8px 0 var(--cor-borda);
+  box-shadow: var(--sombra-neon), 8px 8px 0 var(--cor-borda);
   padding: var(--gap-xl) var(--gap-lg);
   position: relative;
   z-index: 2;
@@ -751,15 +647,9 @@ body {
   transform: translateX(4px);
 }
 
-.ranking-1 {
-  border-color: var(--cor-gold);
-}
-.ranking-2 {
-  border-color: var(--cor-silver);
-}
-.ranking-3 {
-  border-color: var(--cor-bronze);
-}
+.ranking-1 { border-color: var(--cor-gold); }
+.ranking-2 { border-color: var(--cor-silver); }
+.ranking-3 { border-color: var(--cor-bronze); }
 
 .rank-pos {
   font-family: var(--fonte-pixel);
@@ -768,16 +658,9 @@ body {
   min-width: 2em;
 }
 
-.ranking-1 .rank-pos {
-  color: var(--cor-gold);
-  text-shadow: 0 0 8px var(--cor-gold);
-}
-.ranking-2 .rank-pos {
-  color: var(--cor-silver);
-}
-.ranking-3 .rank-pos {
-  color: var(--cor-bronze);
-}
+.ranking-1 .rank-pos { color: var(--cor-gold);   text-shadow: 0 0 8px var(--cor-gold); }
+.ranking-2 .rank-pos { color: var(--cor-silver); }
+.ranking-3 .rank-pos { color: var(--cor-bronze); }
 
 .rank-nome {
   flex: 1;
@@ -797,7 +680,7 @@ body {
   justify-content: center;
 }
 
-/* ---13. TELA DE CONFIGURAÇÕES ---- */
+/* ── 13. TELA DE CONFIGURAÇÕES ── */
 .card-config {
   display: flex;
   flex-direction: column;
@@ -805,9 +688,7 @@ body {
   width: min(460px, 95vw);
   background: var(--cor-fundo-card);
   border: var(--borda-neon);
-  box-shadow:
-    var(--sombra-neon),
-    8px 8px 0 var(--cor-borda);
+  box-shadow: var(--sombra-neon), 8px 8px 0 var(--cor-borda);
   padding: var(--gap-xl) var(--gap-lg);
   position: relative;
   z-index: 2;
@@ -863,8 +744,6 @@ body {
   justify-content: center;
 }
 
-/* --- PAINEL DE ÁUDIO --- */
-/* Botão de áudio com seta indicadora */
 .btn-config-ativo {
   position: relative;
 }
@@ -877,13 +756,12 @@ body {
   display: inline-block;
 }
 
-/* Seta rotaciona quando aberto */
 .btn-config[aria-expanded="true"] .config-seta {
   transform: rotate(180deg);
   color: var(--cor-primaria);
 }
 
-/* Painel expansível */
+/* Painel de áudio expansível */
 .painel-audio {
   overflow: hidden;
   max-height: 0;
@@ -891,7 +769,6 @@ body {
   transition:
     max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.25s ease;
-  /* Fica fora do gap normal da .config-opcoes */
   margin-top: calc(-1 * var(--gap-sm));
 }
 
@@ -900,7 +777,6 @@ body {
   opacity: 1;
 }
 
-/* Fieldset sem estilo padrão */
 .audio-grupo {
   border: var(--borda);
   border-top: 2px solid var(--cor-primaria);
@@ -919,7 +795,6 @@ body {
   padding: var(--gap-sm);
 }
 
-/* Linha de cada controle */
 .audio-item {
   display: flex;
   flex-direction: column;
@@ -956,7 +831,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Valor numérico do slider */
 .audio-valor {
   font-family: var(--fonte-pixel);
   font-size: 0.45rem;
@@ -972,7 +846,6 @@ body {
   text-shadow: none;
 }
 
-/* Botão mudo (ícone) */
 .btn-mudo {
   background: transparent;
   border: 1px solid var(--cor-borda);
@@ -1009,7 +882,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Wrapper do slider com a faixa preenchida */
 .slider-wrapper {
   position: relative;
   height: 20px;
@@ -1017,38 +889,30 @@ body {
   align-items: center;
 }
 
-/* Faixa de fundo preenchida (simulada via div) */
 .slider-track-fill {
   position: absolute;
   left: 0;
   height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--cor-primaria),
-    var(--cor-secundaria)
-  );
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
   pointer-events: none;
   transition: width 0.05s linear;
   box-shadow: 0 0 6px rgba(70, 94, 255, 0.5);
 }
 
-/* O input range em si */
 .audio-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 4px;
-  background: var(--cor-borda);
+  background: transparent;
   border: none;
+  border-bottom: 4px solid var(--cor-borda);
   outline: none;
   cursor: pointer;
   position: relative;
   z-index: 1;
-  background: transparent; /* a faixa real é o .slider-track-fill */
-  border-bottom: 4px solid var(--cor-borda);
 }
 
-/* Thumb — bolinha/quadrado do slider */
 .audio-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -1059,9 +923,7 @@ body {
   cursor: pointer;
   transition: all 0.1s ease;
   box-shadow: 0 0 6px var(--cor-primaria);
-  /* Quadrado no tema pixel */
   border-radius: 0;
-  clip-path: none;
 }
 
 .audio-slider::-moz-range-thumb {
@@ -1087,43 +949,17 @@ body {
   box-shadow: 0 0 10px var(--cor-secundaria);
 }
 
-/* Slider mutado */
 .audio-slider.mutado {
   opacity: 0.3;
   pointer-events: none;
 }
 
-/* Separador interno do painel */
 .audio-separador {
   width: 100%;
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--cor-borda),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--cor-borda), transparent);
 }
 
-.personagem2{
-position:absolute;
-height: auto;
-background-size:contain;
-bottom: 120px;
-background-color: white;
-border-top-right-radius: 20%;
- }
-
- .personagem1{
-position:absolute;
-height: auto;
-background-size:contain;
-bottom: 120px;
-right: 10px;
-
- }
-
-  /* Rodapé do painel */
 .audio-rodape {
   display: flex;
   align-items: center;
@@ -1141,7 +977,6 @@ right: 10px;
   letter-spacing: 0.1em;
 }
 
-/* Ponto de status animado */
 .status-dot {
   width: 7px;
   height: 7px;
@@ -1161,7 +996,6 @@ right: 10px;
   box-shadow: 0 0 6px var(--cor-perigo);
 }
 
-/* Botão reset */
 .btn-reset-audio {
   font-family: var(--fonte-pixel);
   font-size: 0.4rem;
@@ -1186,7 +1020,7 @@ right: 10px;
   outline-offset: 2px;
 }
 
-/* ── 14. TELA DE ERRO ────────────────────────────────────── */
+/* ── 14. TELA DE ERRO / FIM DE JOGO ── */
 .card-erro {
   display: flex;
   flex-direction: column;
@@ -1195,9 +1029,7 @@ right: 10px;
   width: min(480px, 95vw);
   background: var(--cor-fundo-card);
   border: 2px solid var(--cor-perigo);
-  box-shadow:
-    0 0 20px rgba(255, 45, 85, 0.2),
-    8px 8px 0 rgba(255, 45, 85, 0.3);
+  box-shadow: 0 0 20px rgba(255,45,85,0.2), 8px 8px 0 rgba(255,45,85,0.3);
   padding: var(--gap-xl) var(--gap-lg);
   position: relative;
   z-index: 2;
@@ -1216,12 +1048,8 @@ right: 10px;
 }
 
 @keyframes erroShake {
-  from {
-    transform: rotate(-3deg) scale(1);
-  }
-  to {
-    transform: rotate(3deg) scale(1.05);
-  }
+  from { transform: rotate(-3deg) scale(1); }
+  to   { transform: rotate(3deg) scale(1.05); }
 }
 
 .erro-titulo {
@@ -1246,35 +1074,238 @@ right: 10px;
   justify-content: center;
 }
 
-/* ---. RESPONSIVIDADE --- */
+/* ── 15. TELA DE BATALHA ── */
+.card-batalha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  width: min(700px, 97vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow: var(--sombra-neon), 8px 8px 0 var(--cor-borda);
+  padding: var(--gap-lg);
+  position: relative;
+  z-index: 2;
+}
+
+/* HUD de HP */
+.batalha-hud {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  width: 100%;
+}
+
+.batalha-combatente {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.batalha-inimigo-lado {
+  align-items: flex-end;
+}
+
+.batalha-nome {
+  font-family: var(--fonte-pixel);
+  font-size: 0.5rem;
+  color: var(--cor-secundaria);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 6px var(--cor-secundaria);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.batalha-hp-trilho {
+  width: 100%;
+  height: 10px;
+  background: var(--cor-fundo-card-alt);
+  border: 1px solid var(--cor-borda);
+  overflow: hidden;
+}
+
+.batalha-hp-barra {
+  height: 100%;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+/* Classes de estado do HP do jogador */
+.batalha-hp-barra.hp-alto   { width: 100%; background: var(--cor-hp); }
+.batalha-hp-barra.hp-medio  { width: 60%;  background: #ffaa00; }
+.batalha-hp-barra.hp-baixo  { width: 25%;  background: var(--cor-perigo); }
+.batalha-hp-barra.hp-critico{ width: 10%;  background: var(--cor-perigo); }
+.batalha-hp-barra.hp-zero   { width: 0%;   background: var(--cor-perigo); }
+
+/* Classes de estado do HP do inimigo */
+.batalha-hp-barra.inimigo-alto   { width: 100%; background: var(--cor-def); }
+.batalha-hp-barra.inimigo-medio  { width: 60%;  background: #ffaa00; }
+.batalha-hp-barra.inimigo-baixo  { width: 25%;  background: var(--cor-perigo); }
+.batalha-hp-barra.inimigo-critico{ width: 10%;  background: var(--cor-perigo); }
+.batalha-hp-barra.inimigo-zero   { width: 0%;   background: var(--cor-perigo); }
+
+.batalha-hp-num {
+  font-family: var(--fonte-pixel);
+  font-size: 0.45rem;
+  color: var(--cor-texto-dim);
+}
+
+.batalha-hp-num strong {
+  color: var(--cor-hp);
+}
+
+.batalha-vs {
+  font-family: var(--fonte-pixel);
+  font-size: 0.7rem;
+  color: var(--cor-perigo);
+  text-shadow: 0 0 8px var(--cor-perigo);
+  flex-shrink: 0;
+  padding: 0 var(--gap-sm);
+}
+
+/* Sprites */
+.batalha-sprites {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 170px;
+  padding: var(--gap-sm) var(--gap-md);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.batalha-sprite img {
+  display: block;
+}
+
+.batalha-sprite-flip img {
+  transform: scaleX(-1);
+}
+
+.sprite-hit {
+  animation: hitFlash 0.45s ease;
+}
+
+@keyframes hitFlash {
+  0%   { filter: brightness(1);              transform: translateX(0); }
+  20%  { filter: brightness(3) saturate(0);  transform: translateX(-8px); }
+  40%  { filter: brightness(1);              transform: translateX(6px); }
+  60%  { filter: brightness(2) saturate(0);  transform: translateX(-4px); }
+  80%  { filter: brightness(1);              transform: translateX(2px); }
+  100% { filter: brightness(1);              transform: translateX(0); }
+}
+
+/* Quiz */
+.batalha-quiz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.batalha-pergunta-texto {
+  font-family: var(--fonte-terminal);
+  font-size: 0.82rem;
+  color: var(--cor-texto-brilho);
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  border-left: 3px solid var(--cor-primaria);
+  padding-left: var(--gap-sm);
+  min-height: 2.8em;
+}
+
+.batalha-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-sm);
+}
+
+.batalha-opcao {
+  font-family: var(--fonte-terminal);
+  font-size: 0.7rem;
+  color: var(--cor-texto);
+  background: var(--cor-fundo-card-alt);
+  border: 1px solid var(--cor-borda);
+  padding: var(--gap-sm) var(--gap-md);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-sm);
+  line-height: 1.5;
+  width: 100%;
+}
+
+.batalha-opcao:hover {
+  border-color: var(--cor-primaria);
+  background: rgba(70, 94, 255, 0.08);
+  color: var(--cor-texto-brilho);
+  transform: translateX(3px);
+}
+
+.batalha-opcao:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: 2px;
+}
+
+.batalha-opcao:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.batalha-opcao.correta {
+  border-color: var(--cor-hp) !important;
+  background: rgba(57, 255, 20, 0.1) !important;
+  color: var(--cor-hp) !important;
+}
+
+.batalha-opcao.errada {
+  border-color: var(--cor-perigo) !important;
+  background: rgba(255, 45, 85, 0.1) !important;
+  color: var(--cor-perigo) !important;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.opcao-letra {
+  font-family: var(--fonte-pixel);
+  font-size: 0.45rem;
+  color: var(--cor-primaria);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+/* Feedback */
+.batalha-feedback {
+  font-family: var(--fonte-pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  min-height: 1.4em;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.feedback-acerto {
+  color: var(--cor-hp);
+  text-shadow: 0 0 8px var(--cor-hp);
+}
+
+.feedback-erro {
+  color: var(--cor-perigo);
+  text-shadow: 0 0 8px var(--cor-perigo);
+}
+
+/* Rodapé da batalha */
+.batalha-rodape {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--gap-xs);
+}
+
+/* ── 16. RESPONSIVIDADE ── */
 @media (max-width: 768px) {
-  .arena {
-    padding: var(--gap-md);
-    gap: var(--gap-sm);
-  }
-
-  .combatente {
-    width: clamp(130px, 38vw, 200px);
-    padding: var(--gap-sm);
-  }
-
-  .vs-texto {
-    font-size: 0.9rem;
-  }
-
-  .cartas-container {
-    gap: var(--gap-xs);
-  }
-
-  .carta {
-    width: clamp(65px, 20vw, 100px);
-    height: clamp(70px, 16vh, 95px);
-  }
-
-  .jogo-header {
-    padding: var(--gap-xs) var(--gap-md);
-  }
-
   .menu-header {
     flex-direction: column;
     align-items: flex-start;
@@ -1298,6 +1329,20 @@ right: 10px;
   }
 }
 
+@media (max-width: 520px) {
+  .batalha-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .batalha-sprites {
+    min-height: 110px;
+  }
+
+  .batalha-sprite img {
+    width: 90px !important;
+  }
+}
+
 @media (max-width: 480px) {
   .titulo-jogo {
     font-size: 1rem;
@@ -1307,7 +1352,271 @@ right: 10px;
   .card-menu,
   .card-ranking,
   .card-config,
-  .card-erro {
+  .card-erro,
+  .card-batalha {
     padding: var(--gap-lg) var(--gap-md);
+  }
+}
+/* ── 17. TELA DE DIÁLOGO PRÉ-NÍVEL ── */
+
+/* Mapa de fundo no diálogo */
+.dialogo-mapa-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dialogo-mapa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(0.55) saturate(0.7);
+}
+
+.dialogo-mapa-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8,10,20,0.92) 0%, rgba(8,10,20,0.55) 50%, rgba(8,10,20,0.3) 100%),
+    linear-gradient(to bottom, rgba(8,10,20,0.7) 0%, transparent 30%);
+}
+
+/* Header do nível */
+.dialogo-nivel-header {
+  position: absolute;
+  top: var(--gap-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+  text-align: center;
+}
+
+.dialogo-nivel-num {
+  font-family: var(--fonte-pixel);
+  font-size: 0.5rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.dialogo-nivel-nome {
+  font-family: var(--fonte-pixel);
+  font-size: clamp(0.65rem, 2vw, 1rem);
+  color: var(--cor-secundaria);
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 14px var(--cor-secundaria);
+  text-transform: uppercase;
+}
+
+/* Arena com sprites */
+.dialogo-arena {
+  position: absolute;
+  bottom: 220px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 var(--gap-xl);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.dialogo-sprite-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: filter 0.3s ease, transform 0.3s ease;
+  filter: brightness(0.65) grayscale(0.4);
+}
+
+.dialogo-sprite-wrapper.sprite-falando {
+  filter: brightness(1.1) drop-shadow(0 0 18px var(--cor-primaria));
+  transform: scale(1.08) translateY(-6px);
+}
+
+.dialogo-boss-wrapper .dialogo-sprite-boss {
+  width: clamp(90px, 12vw, 150px);
+  image-rendering: pixelated;
+  display: block;
+}
+
+.dialogo-player-wrapper .dialogo-sprite-player {
+  width: clamp(90px, 12vw, 150px);
+  image-rendering: pixelated;
+  transform: scaleX(-1);
+  display: block;
+}
+
+.dialogo-sprite-label {
+  font-family: var(--fonte-pixel);
+  font-size: 0.4rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid;
+}
+
+.dialogo-boss-label {
+  color: var(--cor-perigo);
+  border-color: var(--cor-perigo);
+  text-shadow: 0 0 6px var(--cor-perigo);
+}
+
+.dialogo-player-label {
+  color: var(--cor-hp);
+  border-color: var(--cor-hp);
+  text-shadow: 0 0 6px var(--cor-hp);
+}
+
+/* Balão de diálogo */
+.dialogo-balao-container {
+  position: absolute;
+  bottom: var(--gap-lg);
+  left: var(--gap-lg);
+  right: var(--gap-lg);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.dialogo-balao {
+  background: rgba(13, 17, 32, 0.95);
+  border: 2px solid var(--cor-borda);
+  padding: var(--gap-md) var(--gap-lg);
+  position: relative;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dialogo-balao.balao-boss {
+  border-color: var(--cor-perigo);
+  box-shadow: 0 0 16px rgba(255,45,85,0.25), inset 0 0 30px rgba(255,45,85,0.04);
+}
+
+.dialogo-balao.balao-player {
+  border-color: var(--cor-hp);
+  box-shadow: 0 0 16px rgba(57,255,20,0.2), inset 0 0 30px rgba(57,255,20,0.04);
+}
+
+.dialogo-nome-balao {
+  font-family: var(--fonte-pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.nome-boss {
+  color: var(--cor-perigo);
+  text-shadow: 0 0 8px var(--cor-perigo);
+}
+
+.nome-player {
+  color: var(--cor-hp);
+  text-shadow: 0 0 8px var(--cor-hp);
+}
+
+.dialogo-texto-balao {
+  font-family: var(--fonte-terminal);
+  font-size: clamp(0.75rem, 2.2vw, 0.95rem);
+  color: var(--cor-texto-brilho);
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  min-height: 2.5em;
+}
+
+.dialogo-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialogo-progresso {
+  font-family: var(--fonte-pixel);
+  font-size: 0.4rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.2em;
+}
+
+.dialogo-botoes {
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+/* ── 18. MAPA DE FUNDO NA BATALHA ── */
+.batalha-mapa-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.batalha-mapa-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(0.35) saturate(0.5);
+}
+
+.batalha-mapa-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(8,10,20,0.55) 0%, rgba(8,10,20,0.88) 100%);
+}
+
+/* Ajuste do card de batalha para ter fundo semi-transparente com o mapa atrás */
+.card-batalha {
+  background: rgba(13, 17, 32, 0.92) !important;
+  backdrop-filter: blur(2px);
+}
+
+/* Sprites na batalha: boss esquerda, player direita (alinhados ao fundo) */
+.batalha-sprites {
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* O boss fica sem flip (à esquerda virado para direita) */
+#batalha-sprite-inimigo img {
+  transform: none;
+  image-rendering: pixelated;
+}
+
+/* O player já usa batalha-sprite-flip para virar para esquerda */
+#batalha-sprite-jogador img {
+  image-rendering: pixelated;
+}
+
+/* ── 19. RESPONSIVIDADE DIALOGO ── */
+@media (max-width: 600px) {
+  .dialogo-arena {
+    padding: 0 var(--gap-md);
+    bottom: 240px;
+  }
+
+  .dialogo-balao-container {
+    left: var(--gap-sm);
+    right: var(--gap-sm);
+  }
+
+  .dialogo-balao {
+    min-height: 80px;
+    padding: var(--gap-sm) var(--gap-md);
   }
 }

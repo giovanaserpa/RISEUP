@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Planet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fira+Code:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ===================== TELA: CADASTRO ===================== -->
+    <section id="tela-cadastro" class="tela ativa" aria-label="Tela de cadastro">
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="glitch-bg" aria-hidden="true"></div>
+
+      <article class="card-cadastro">
+        <header class="card-header">
+          <h1 class="titulo-jogo">Data<span class="accent"> Planet</span></h1>
+          <p class="subtitulo">Protocolo de Identificação</p>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <div class="boas-vindas" role="status">
+          <span class="icone-terminal" aria-hidden="true">▶</span>
+          BEM VINDO!
+        </div>
+
+        <fieldset class="campo-grupo">
+          <legend class="sr-only">Dados do jogador</legend>
+          <label for="nome-jogador" class="label-campo">
+            <span class="label-prefixo" aria-hidden="true">•</span> Digite seu nome:
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="nome-jogador"
+              name="nome"
+              class="input-campo"
+              placeholder="agente_anônimo"
+              maxlength="20"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="erro-cadastro"
+              onkeydown="if(event.key==='Enter') confirmarCadastro()"
+            />
+            <span class="input-cursor" aria-hidden="true">_</span>
+          </div>
+          <p id="erro-cadastro" class="erro-campo" role="alert"></p>
+        </fieldset>
+
+        <nav class="botoes-cadastro" aria-label="Ações de cadastro">
+          <button class="btn btn-secundario" onclick="irPara('tela-cadastro')" aria-label="Voltar para a tela inicial">
+            <span aria-hidden="true">◀</span> Tela Inicial
+          </button>
+          <button class="btn btn-primario" onclick="confirmarCadastro()" aria-label="Continuar para o menu">
+            Continuar <span aria-hidden="true">▶</span>
+          </button>
+        </nav>
+      </article>
+
+      <footer class="rodape-tela" role="contentinfo"><small>v1.0.0 — version</small></footer>
+    </section>
+
+    <!-- ===================== TELA: INICIAL (MENU) ===================== -->
+    <section id="tela-inicial" class="tela" aria-label="Menu principal">
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="glitch-bg" aria-hidden="true"></div>
+
+      <article class="card-menu">
+        <header class="menu-header">
+          <div class="logo-container">
+            <h1 class="titulo-jogo">Data<span class="accent"> Planet</span></h1>
+            <p class="subtitulo">Sistema de Governança Digital</p>
+          </div>
+          <div class="dados-jogador" role="status" aria-live="polite">
+            <span class="tag-jogador">AGENTE:</span>
+            <span id="nome-display" class="nome-jogador-display">ANÔNIMO</span>
+          </div>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <nav class="menu-botoes" aria-label="Menu principal do jogo">
+          <button class="btn btn-menu btn-primario" onclick="iniciarNovoJogo()" aria-label="Iniciar novo jogo">
+            <span class="btn-icone" aria-hidden="true">⚔</span> NOVO JOGO
+          </button>
+          <button class="btn btn-menu btn-secundario" onclick="irPara('tela-ranking')" aria-label="Ver ranking">
+            <span class="btn-icone" aria-hidden="true">🏆</span> RANKING
+          </button>
+          <button class="btn btn-menu btn-secundario" onclick="irPara('tela-configuracoes')" aria-label="Abrir configurações">
+            <span class="btn-icone" aria-hidden="true">⚙</span> CONFIGURAÇÕES
+          </button>
+        </nav>
+
+        <div class="separador" aria-hidden="true"></div>
+        <div class="container-voltar">
+          <button class="btn btn-secundario btn-pequeno" onclick="irPara('tela-cadastro')" aria-label="Voltar à tela de cadastro">
+            <span aria-hidden="true">◀</span> Voltar ao Cadastro
+          </button>
+        </div>
+      </article>
+
+      <footer class="rodape-tela" role="contentinfo">
+        <small>Proteja os dados. Enfrente as ameaças. Governe o digital.</small>
+      </footer>
+    </section>
+
+    <!-- ===================== TELA: CARREGAMENTO ===================== -->
+    <section id="tela-carregamento" class="tela" aria-label="Carregando jogo">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <article class="card-loading">
+        <header>
+          <h2 class="loading-titulo">
+            Carregando um<br /><span class="accent">novo jogo...</span>
+          </h2>
+        </header>
+
+        <div
+          class="barra-container"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="Progresso do carregamento"
+          id="barra-container"
+        >
+          <div class="barra-progresso" id="barra-progresso" style="width:0%"></div>
+          <div class="barra-brilho" aria-hidden="true"></div>
+        </div>
+
+        <p class="loading-status" id="loading-status" role="status" aria-live="polite">
+          Inicializando protocolos...
+        </p>
+      </article>
+    </section>
+
+    <!-- ===================== TELA: DIÁLOGO PRÉ-NÍVEL ===================== -->
+    <section id="tela-dialogo" class="tela" aria-label="Diálogo do nível">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <!-- Mapa de fundo do nível -->
+      <div class="dialogo-mapa-container" aria-hidden="true">
+        <img id="dialogo-mapa" src="" alt="" class="dialogo-mapa-img" />
+        <div class="dialogo-mapa-overlay"></div>
+      </div>
+
+      <!-- Header do nível -->
+      <div class="dialogo-nivel-header">
+        <span id="dialogo-nivel-num" class="dialogo-nivel-num">NÍVEL 1 / 5</span>
+        <span id="dialogo-nivel-nome" class="dialogo-nivel-nome">TECH DUMP</span>
+      </div>
+
+      <!-- Arena com sprites -->
+      <div class="dialogo-arena">
+        <!-- Boss: canto inferior esquerdo -->
+        <div class="dialogo-sprite-wrapper dialogo-boss-wrapper" id="dialogo-sprite-boss-wrapper">
+          <img id="dialogo-sprite-boss" src="" alt="Boss" class="dialogo-sprite-boss" />
+          <span class="dialogo-sprite-label dialogo-boss-label" id="dialogo-boss-label">BOSS</span>
+        </div>
+
+        <!-- Player: canto inferior direito -->
+        <div class="dialogo-sprite-wrapper dialogo-player-wrapper" id="dialogo-sprite-player-wrapper">
+          <img src="player.png" alt="Player" class="dialogo-sprite-player" />
+          <span class="dialogo-sprite-label dialogo-player-label">AGENTE</span>
+        </div>
+      </div>
+
+      <!-- Balão de diálogo -->
+      <div class="dialogo-balao-container">
+        <div class="dialogo-balao" id="dialogo-balao">
+          <span class="dialogo-nome-balao" id="dialogo-nome-balao">BOSS</span>
+          <p class="dialogo-texto-balao" id="dialogo-texto-balao"></p>
+        </div>
+        <div class="dialogo-controles">
+          <span class="dialogo-progresso" id="dialogo-progresso">1 / 4</span>
+          <div class="dialogo-botoes">
+            <button class="btn btn-secundario btn-pequeno" onclick="pularDialogo()">PULAR</button>
+            <button class="btn btn-primario" onclick="avancarDialogo()">AVANÇAR <span aria-hidden="true">▶</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TELA: RANKING ===================== -->
+    <section id="tela-ranking" class="tela" aria-label="Ranking de jogadores">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <article class="card-ranking">
+        <header class="ranking-header">
+          <h2 class="titulo-tela">
+            <span class="titulo-icone" aria-hidden="true">🏆</span> RANKING
+          </h2>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <section class="ranking-lista" aria-label="Lista de melhores jogadores">
+          <ol class="lista-ranking" id="lista-ranking">
+            <li class="ranking-item ranking-1" aria-label="1º lugar">
+              <span class="rank-pos" aria-hidden="true">01</span>
+              <span class="rank-nome">AGENTE_ALFA</span>
+              <span class="rank-score">9.999</span>
+            </li>
+            <li class="ranking-item ranking-2" aria-label="2º lugar">
+              <span class="rank-pos" aria-hidden="true">02</span>
+              <span class="rank-nome">CTRL_ZERO</span>
+              <span class="rank-score">8.542</span>
+            </li>
+            <li class="ranking-item ranking-3" aria-label="3º lugar">
+              <span class="rank-pos" aria-hidden="true">03</span>
+              <span class="rank-nome">DATA_HUNTER</span>
+              <span class="rank-score">7.210</span>
+            </li>
+            <li class="ranking-item" aria-label="4º lugar">
+              <span class="rank-pos" aria-hidden="true">04</span>
+              <span class="rank-nome">FIREWALL_KID</span>
+              <span class="rank-score">6.100</span>
+            </li>
+            <li class="ranking-item" aria-label="5º lugar">
+              <span class="rank-pos" aria-hidden="true">05</span>
+              <span class="rank-nome">NULL_POINTER</span>
+              <span class="rank-score">5.888</span>
+            </li>
+          </ol>
+        </section>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <nav class="ranking-nav" aria-label="Navegação do ranking">
+          <button class="btn btn-secundario" onclick="irPara('tela-inicial')">
+            <span aria-hidden="true">◀</span> Voltar
+          </button>
+        </nav>
+      </article>
+    </section>
+
+    <!-- ===================== TELA: CONFIGURAÇÕES ===================== -->
+    <section id="tela-configuracoes" class="tela" aria-label="Configurações">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <article class="card-config">
+        <header class="config-header">
+          <h2 class="titulo-tela">
+            <span class="titulo-icone" aria-hidden="true">⚙</span> CONFIGURAÇÕES
+          </h2>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <div class="config-lista">
+          <!-- Áudio -->
+          <div class="config-item">
+            <button
+              class="btn btn-config"
+              aria-expanded="false"
+              aria-controls="painel-audio"
+              onclick="toggleAudio(this)"
+            >
+              <span class="config-icone" aria-hidden="true">🔊</span> ÁUDIO
+            </button>
+
+            <div id="painel-audio" class="painel-audio" aria-hidden="true">
+              <fieldset class="audio-fieldset">
+                <legend class="sr-only">Controles de áudio</legend>
+
+                <div class="audio-item">
+                  <div class="audio-item-header">
+                    <label for="volume-geral" class="audio-label">
+                      <span aria-hidden="true">◈</span> Volume Geral
+                    </label>
+                    <div class="audio-controles-direita">
+                      <span class="audio-valor" id="valor-volume-geral">80%</span>
+                      <button class="btn-mudo" id="mudo-geral" aria-label="Silenciar volume geral" aria-pressed="false" onclick="toggleMudo(this, 'volume-geral', 'valor-volume-geral')">🔊</button>
+                    </div>
+                  </div>
+                  <div class="slider-wrapper">
+                    <input type="range" id="volume-geral" class="audio-slider" min="0" max="100" value="80" oninput="atualizarSlider(this, 'fill-volume-geral', 'valor-volume-geral')" />
+                    <div class="slider-track-fill" id="fill-volume-geral" style="width:80%"></div>
+                  </div>
+                </div>
+
+                <div class="audio-separador" aria-hidden="true"></div>
+
+                <div class="audio-item">
+                  <div class="audio-item-header">
+                    <label for="volume-musica" class="audio-label">
+                      <span aria-hidden="true">◈</span> Música de Fundo
+                    </label>
+                    <div class="audio-controles-direita">
+                      <span class="audio-valor" id="valor-volume-musica">60%</span>
+                      <button class="btn-mudo" id="mudo-musica" aria-label="Silenciar música" aria-pressed="false" onclick="toggleMudo(this, 'volume-musica', 'valor-volume-musica')">🎵</button>
+                    </div>
+                  </div>
+                  <div class="slider-wrapper">
+                    <input type="range" id="volume-musica" class="audio-slider" min="0" max="100" value="60" oninput="atualizarSlider(this, 'fill-volume-musica', 'valor-volume-musica')" />
+                    <div class="slider-track-fill" id="fill-volume-musica" style="width:60%"></div>
+                  </div>
+                </div>
+
+                <div class="audio-separador" aria-hidden="true"></div>
+
+                <div class="audio-item">
+                  <div class="audio-item-header">
+                    <label for="volume-efeitos" class="audio-label">
+                      <span aria-hidden="true">◈</span> Efeitos Sonoros
+                    </label>
+                    <div class="audio-controles-direita">
+                      <span class="audio-valor" id="valor-volume-efeitos">100%</span>
+                      <button class="btn-mudo" id="mudo-efeitos" aria-label="Silenciar efeitos" aria-pressed="false" onclick="toggleMudo(this, 'volume-efeitos', 'valor-volume-efeitos')">⚡</button>
+                    </div>
+                  </div>
+                  <div class="slider-wrapper">
+                    <input type="range" id="volume-efeitos" class="audio-slider" min="0" max="100" value="100" oninput="atualizarSlider(this, 'fill-volume-efeitos', 'valor-volume-efeitos')" />
+                    <div class="slider-track-fill" id="fill-volume-efeitos" style="width:100%"></div>
+                  </div>
+                </div>
+
+                <div class="audio-separador" aria-hidden="true"></div>
+
+                <div class="audio-rodape">
+                  <span class="audio-status" id="audio-status" role="status" aria-live="polite">
+                    <span class="status-dot status-ativo" aria-hidden="true"></span>
+                    Sistema de áudio ativo
+                  </span>
+                  <button class="btn-reset-audio" onclick="resetarAudio()">↺ PADRÃO</button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          <button class="btn btn-config" onclick="alert('Data Planet v1.0.0\nDesenvolvido para o Projeto Rise UP\nGovernança de Dados na prática.')">
+            <span class="config-icone" aria-hidden="true">⭐</span> CRÉDITOS
+          </button>
+        </div>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <nav class="config-nav" aria-label="Navegação de configurações">
+          <button class="btn btn-secundario" onclick="irPara('tela-inicial')">
+            <span aria-hidden="true">◀</span> Voltar para Tela Inicial
+          </button>
+        </nav>
+      </article>
+    </section>
+
+    <!-- ===================== TELA: ERRO / FIM DE JOGO ===================== -->
+    <section id="tela-erro" class="tela" role="alertdialog" aria-modal="true" aria-labelledby="erro-titulo" aria-describedby="erro-desc">
+      <div class="scanlines" aria-hidden="true"></div>
+      <div class="glitch-bg erro-bg" aria-hidden="true"></div>
+
+      <article class="card-erro">
+        <div class="erro-icone" id="fim-icone" aria-hidden="true">⚠</div>
+        <h2 class="erro-titulo" id="erro-titulo">FALHA NO SISTEMA</h2>
+        <p class="erro-mensagem" id="erro-desc">
+          Algo deu errado.<br />Tente novamente.
+        </p>
+        <nav class="erro-botoes" id="erro-botoes" aria-label="Ações após fim de jogo">
+          <button class="btn btn-danger" onclick="irPara('tela-inicial')" aria-label="Voltar para tela inicial">
+            Voltar para tela inicial <span aria-hidden="true">▶</span>
+          </button>
+        </nav>
+      </article>
+    </section>
+
+    <!-- ===================== TELA: JOGO / BATALHA ===================== -->
+    <section id="tela-jogo" class="tela" aria-label="Tela de batalha">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <!-- Mapa de fundo da batalha -->
+      <div class="batalha-mapa-container" aria-hidden="true">
+        <img id="batalha-mapa-fundo" src="" alt="" class="batalha-mapa-img" />
+        <div class="batalha-mapa-overlay"></div>
+      </div>
+
+      <article class="card-batalha">
+
+        <header class="menu-header">
+          <div class="logo-container">
+            <h2 class="titulo-tela">
+              <span class="titulo-icone" aria-hidden="true">⚔</span> BATALHA
+            </h2>
+            <p class="subtitulo" id="batalha-nivel-hud">Governança de Dados</p>
+          </div>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <!-- HUD de HP -->
+        <div class="batalha-hud" role="status" aria-label="Status de vida">
+          <div class="batalha-combatente">
+            <span class="batalha-nome" id="batalha-nome-inimigo">INIMIGO</span>
+            <div class="batalha-hp-trilho" aria-label="HP do inimigo">
+              <div class="batalha-hp-barra inimigo-alto" id="batalha-bar-inimigo"></div>
+            </div>
+            <span class="batalha-hp-num">HP: <strong id="batalha-hp-inimigo">100</strong></span>
+          </div>
+
+          <div class="batalha-vs" aria-hidden="true">VS</div>
+
+          <div class="batalha-combatente batalha-inimigo-lado">
+            <span class="batalha-nome" id="batalha-nome-jogador">AGENTE</span>
+            <div class="batalha-hp-trilho" aria-label="HP do jogador">
+              <div class="batalha-hp-barra hp-alto" id="batalha-bar-jogador"></div>
+            </div>
+            <span class="batalha-hp-num">HP: <strong id="batalha-hp-jogador">100</strong></span>
+          </div>
+        </div>
+
+        <!-- Sprites: boss canto inferior esquerdo, player canto inferior direito -->
+        <div class="batalha-sprites" aria-hidden="true">
+          <!-- Boss: esquerda -->
+          <div class="batalha-sprite" id="batalha-sprite-inimigo">
+            <img id="batalha-sprite-inimigo-img" src="" alt="" width="120">
+          </div>
+          <!-- Player: direita -->
+          <div class="batalha-sprite batalha-sprite-flip" id="batalha-sprite-jogador">
+            <img src="player.png" alt="" width="120">
+          </div>
+        </div>
+
+        <!-- Quiz -->
+        <div class="batalha-quiz">
+          <p class="batalha-pergunta-texto" id="batalha-pergunta-texto" aria-live="polite">
+            Preparando pergunta...
+          </p>
+
+          <div class="batalha-opcoes" id="batalha-opcoes" role="group" aria-label="Opções de resposta">
+            <button class="batalha-opcao" disabled><span class="opcao-letra">A</span> Aguardando...</button>
+            <button class="batalha-opcao" disabled><span class="opcao-letra">B</span> Aguardando...</button>
+            <button class="batalha-opcao" disabled><span class="opcao-letra">C</span> Aguardando...</button>
+            <button class="batalha-opcao" disabled><span class="opcao-letra">D</span> Aguardando...</button>
+          </div>
+
+          <p class="batalha-feedback" id="batalha-feedback" role="status" aria-live="assertive"></p>
+        </div>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <div class="batalha-rodape">
+          <button class="btn btn-danger btn-pequeno" onclick="abortarMissao()" aria-label="Abortar missão e voltar ao menu">
+            <span aria-hidden="true">✕</span> ABORTAR MISSÃO
+          </button>
+        </div>
+
+      </article>
+
+      <footer class="rodape-tela" role="contentinfo">
+        <small>Proteja os dados. Enfrente as ameaças. Governe o digital.</small>
+      </footer>
+    </section>
+
+    <script src="game.js"></script>
+  </body>
+</html>
