@@ -357,6 +357,7 @@ body {
 .card-menu::before,
 .card-ranking::before,
 .card-config::before,
+.card-audio::before,
 .card-erro::before,
 .card-batalha::before {
   top: -2px;
@@ -368,6 +369,7 @@ body {
 .card-menu::after,
 .card-ranking::after,
 .card-config::after,
+.card-audio::after,
 .card-erro::after,
 .card-batalha::after {
   bottom: -2px;
@@ -825,39 +827,7 @@ body {
   justify-content: center;
 }
 
-.btn-config-ativo {
-  position: relative;
-}
-
-.config-seta {
-  margin-left: auto;
-  font-size: 0.5rem;
-  color: var(--cor-texto-dim);
-  transition: transform 0.2s ease;
-  display: inline-block;
-}
-
-.btn-config[aria-expanded="true"] .config-seta {
-  transform: rotate(180deg);
-  color: var(--cor-primaria);
-}
-
-/* Painel de áudio expansível */
-.painel-audio {
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  transition:
-    max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.25s ease;
-  margin-top: calc(-1 * var(--gap-sm));
-}
-
-.painel-audio.aberto {
-  max-height: 500px;
-  opacity: 1;
-}
-
+/* ===Painel de áudio===*/
 .audio-grupo {
   border: var(--borda);
   border-top: 2px solid var(--cor-primaria);
@@ -866,6 +836,12 @@ body {
   flex-direction: column;
   gap: var(--gap-md);
   background: rgba(70, 94, 255, 0.04);
+}
+
+.audio-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 .audio-legend {
@@ -1110,6 +1086,21 @@ body {
   outline-offset: 2px;
 }
 
+.card-audio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+  width: min(520px, 95vw);
+  background: var(--cor-fundo-card);
+  border: var(--borda-neon);
+  box-shadow:
+    var(--sombra-neon),
+    8px 8px 0 var(--cor-borda);
+  padding: var(--gap-xl) var(--gap-lg);
+  position: relative;
+  z-index: 2;
+}
+
 /* ── 14. TELA DE ERRO / FIM DE JOGO ── */
 .card-erro {
   display: flex;
@@ -1169,7 +1160,6 @@ body {
   flex-wrap: wrap;
   justify-content: center;
 }
-
 /* ── 15. TELA DE BATALHA ── */
 .card-batalha {
   display: flex;

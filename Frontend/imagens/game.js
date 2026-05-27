@@ -1184,20 +1184,6 @@ function abortarMissao() {
 }
 
 /* ── ÁUDIO ── */
-function toggleAudio(btn) {
-  var painel = document.getElementById("painel-audio");
-
-  if (!painel || !btn) {
-    return;
-  }
-
-  var aberto = btn.getAttribute("aria-expanded") === "true";
-
-  btn.setAttribute("aria-expanded", String(!aberto));
-  painel.setAttribute("aria-hidden", String(aberto));
-  painel.classList.toggle("aberto", !aberto);
-}
-
 function atualizarSlider(slider, fillId, valorId) {
   var fill = document.getElementById(fillId);
   var valor = document.getElementById(valorId);
@@ -1344,14 +1330,24 @@ function obterVolumeEfeitos() {
   return volGeral * volEfeitos;
 }
 
+// Variáveis para evitar o spam de audio do hover
+var ultimoToqueHover = 0;
+var cooldownHover = 100;
+
 // Função para tocar o hover
 function tocarHover() {
+  var agora = Date.now();
+    if (agora - ultimoToqueHover < cooldownHover) {
+    return;
+  }
+
   var somOriginal = document.getElementById("sfx-hover");
   if (!somOriginal) return;
 
   var volumeFinal = obterVolumeEfeitos();
-
+  
   if (volumeFinal > 0) {
+    ultimoToqueHover = agora; 
     var somClone = somOriginal.cloneNode();
     somClone.volume = volumeFinal;
     somClone.play().catch(function (e) {});

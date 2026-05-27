@@ -321,250 +321,9 @@
         <div class="separador" aria-hidden="true"></div>
 
         <div class="config-lista">
-          <!----------------CRÉDITOS------------->
-          <section
-            id="tela-creditos"
-            class="tela"
-            aria-label="Créditos do jogo"
-          >
-            <div class="scanlines" aria-hidden="true"></div>
-
-            <article class="card-creditos">
-              <header class="creditos-header">
-                <h2 class="titulo-tela">
-                  <span class="titulo-icone" aria-hidden="true">⭐</span>
-                  CRÉDITOS
-                </h2>
-              </header>
-
-              <div class="separador" aria-hidden="true"></div>
-
-              <div class="creditos-conteudo">
-                <p><strong>Data Planet v1.0.0</strong></p>
-                <p>Desenvolvido para o Projeto Rise UP</p>
-                <p>Governança de Dados na prática.</p>
-                <br />
-                <div class="creditos-audio">
-                  <p>
-                    Sound Effect by
-                    <a
-                      href="https://pixabay.com/users/samuelfjohanns-1207793/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=122132"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Samuel F. Johanns</a
-                    >
-                  </p>
-                  <p>
-                    from
-                    <a
-                      href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=122132"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Pixabay</a
-                    >
-                  </p>
-                </div>
-              </div>
-
-              <div class="separador" aria-hidden="true"></div>
-
-              <nav class="creditos-nav" aria-label="Navegação">
-                <button
-                  class="btn btn-secundario"
-                  onclick="irPara('tela-configuracoes')"
-                >
-                  <span aria-hidden="true">◀</span> Voltar
-                </button>
-              </nav>
-            </article>
-          </section>
-          <!------------- Áudio ------------------>
-          <div class="config-item">
-            <button
-              class="btn btn-config"
-              aria-expanded="false"
-              aria-controls="painel-audio"
-              onclick="toggleAudio(this)"
-            >
-              <span class="config-icone" aria-hidden="true">🔊</span> ÁUDIO
-            </button>
-
-            <div id="painel-audio" class="painel-audio" aria-hidden="true">
-              <fieldset class="audio-fieldset">
-                <legend class="sr-only">Controles de áudio</legend>
-
-                <div class="audio-item">
-                  <div class="audio-item-header">
-                    <label for="volume-geral" class="audio-label">
-                      <span aria-hidden="true">◈</span> Volume Geral
-                    </label>
-                    <div class="audio-controles-direita">
-                      <span class="audio-valor" id="valor-volume-geral"
-                        >80%</span
-                      >
-                      <button
-                        class="btn-mudo"
-                        id="mudo-geral"
-                        aria-label="Silenciar volume geral"
-                        aria-pressed="false"
-                        onclick="
-                          toggleMudo(this, 'volume-geral', 'valor-volume-geral')
-                        "
-                      >
-                        🔊
-                      </button>
-                    </div>
-                  </div>
-                  <div class="slider-wrapper">
-                    <input
-                      type="range"
-                      id="volume-geral"
-                      class="audio-slider"
-                      min="0"
-                      max="100"
-                      value="80"
-                      oninput="
-                        atualizarSlider(
-                          this,
-                          'fill-volume-geral',
-                          'valor-volume-geral',
-                        )
-                      "
-                    />
-                    <div
-                      class="slider-track-fill"
-                      id="fill-volume-geral"
-                      style="width: 80%"
-                    ></div>
-                  </div>
-                </div>
-
-                <div class="audio-separador" aria-hidden="true"></div>
-
-                <div class="audio-item">
-                  <div class="audio-item-header">
-                    <label for="volume-musica" class="audio-label">
-                      <span aria-hidden="true">◈</span> Música de Fundo
-                    </label>
-                    <div class="audio-controles-direita">
-                      <span class="audio-valor" id="valor-volume-musica"
-                        >60%</span
-                      >
-                      <button
-                        class="btn-mudo"
-                        id="mudo-musica"
-                        aria-label="Silenciar música"
-                        aria-pressed="false"
-                        onclick="
-                          toggleMudo(
-                            this,
-                            'volume-musica',
-                            'valor-volume-musica',
-                          )
-                        "
-                      >
-                        🎵
-                      </button>
-                    </div>
-                  </div>
-                  <div class="slider-wrapper">
-                    <input
-                      type="range"
-                      id="volume-musica"
-                      class="audio-slider"
-                      min="0"
-                      max="100"
-                      value="60"
-                      oninput="
-                        atualizarSlider(
-                          this,
-                          'fill-volume-musica',
-                          'valor-volume-musica',
-                        )
-                      "
-                    />
-                    <div
-                      class="slider-track-fill"
-                      id="fill-volume-musica"
-                      style="width: 60%"
-                    ></div>
-                  </div>
-                </div>
-
-                <div class="audio-separador" aria-hidden="true"></div>
-
-                <div class="audio-item">
-                  <div class="audio-item-header">
-                    <label for="volume-efeitos" class="audio-label">
-                      <span aria-hidden="true">◈</span> Efeitos Sonoros
-                    </label>
-                    <div class="audio-controles-direita">
-                      <span class="audio-valor" id="valor-volume-efeitos"
-                        >100%</span
-                      >
-                      <button
-                        class="btn-mudo"
-                        id="mudo-efeitos"
-                        aria-label="Silenciar efeitos"
-                        aria-pressed="false"
-                        onclick="
-                          toggleMudo(
-                            this,
-                            'volume-efeitos',
-                            'valor-volume-efeitos',
-                          )
-                        "
-                      >
-                        ⚡
-                      </button>
-                    </div>
-                  </div>
-                  <div class="slider-wrapper">
-                    <input
-                      type="range"
-                      id="volume-efeitos"
-                      class="audio-slider"
-                      min="0"
-                      max="100"
-                      value="100"
-                      oninput="
-                        atualizarSlider(
-                          this,
-                          'fill-volume-efeitos',
-                          'valor-volume-efeitos',
-                        )
-                      "
-                    />
-                    <div
-                      class="slider-track-fill"
-                      id="fill-volume-efeitos"
-                      style="width: 100%"
-                    ></div>
-                  </div>
-                </div>
-
-                <div class="audio-separador" aria-hidden="true"></div>
-
-                <div class="audio-rodape">
-                  <span
-                    class="audio-status"
-                    id="audio-status"
-                    role="status"
-                    aria-live="polite"
-                  >
-                    <span
-                      class="status-dot status-ativo"
-                      aria-hidden="true"
-                    ></span>
-                    Sistema de áudio ativo
-                  </span>
-                  <button class="btn-reset-audio" onclick="resetarAudio()">
-                    ↺ PADRÃO
-                  </button>
-                </div>
-              </fieldset>
-            </div>
-          </div>
+          <button class="btn btn-config" onclick="irPara('tela-audio')">
+            <span class="config-icone" aria-hidden="true">🔊</span> ÁUDIO
+          </button>
 
           <button class="btn btn-config" onclick="irPara('tela-creditos')">
             <span class="config-icone" aria-hidden="true">⭐</span> CRÉDITOS
@@ -576,6 +335,245 @@
         <nav class="config-nav" aria-label="Navegação de configurações">
           <button class="btn btn-secundario" onclick="irPara('tela-inicial')">
             <span aria-hidden="true">◀</span> Voltar para Tela Inicial
+          </button>
+        </nav>
+      </article>
+    </section>
+
+    <section id="tela-audio" class="tela" aria-label="Configurações de Áudio">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <article class="card-audio">
+        <header class="config-header">
+          <h2 class="titulo-tela">
+            <span class="titulo-icone" aria-hidden="true">🔊</span> ÁUDIO
+          </h2>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <div class="audio-grupo">
+          <fieldset class="audio-fieldset">
+            <legend class="sr-only">Controles de áudio</legend>
+
+            <div class="audio-item">
+              <div class="audio-item-header">
+                <label for="volume-geral" class="audio-label">
+                  <span aria-hidden="true">◈</span> Volume Geral
+                </label>
+                <div class="audio-controles-direita">
+                  <span class="audio-valor" id="valor-volume-geral">80%</span>
+                  <button
+                    class="btn-mudo"
+                    id="mudo-geral"
+                    aria-label="Silenciar volume geral"
+                    aria-pressed="false"
+                    onclick="
+                      toggleMudo(this, 'volume-geral', 'valor-volume-geral')
+                    "
+                  >
+                    🔊
+                  </button>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input
+                  type="range"
+                  id="volume-geral"
+                  class="audio-slider"
+                  min="0"
+                  max="100"
+                  value="80"
+                  oninput="
+                    atualizarSlider(
+                      this,
+                      'fill-volume-geral',
+                      'valor-volume-geral',
+                    )
+                  "
+                />
+                <div
+                  class="slider-track-fill"
+                  id="fill-volume-geral"
+                  style="width: 80%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="audio-separador" aria-hidden="true"></div>
+
+            <div class="audio-item">
+              <div class="audio-item-header">
+                <label for="volume-musica" class="audio-label">
+                  <span aria-hidden="true">◈</span> Música de Fundo
+                </label>
+                <div class="audio-controles-direita">
+                  <span class="audio-valor" id="valor-volume-musica">60%</span>
+                  <button
+                    class="btn-mudo"
+                    id="mudo-musica"
+                    aria-label="Silenciar música"
+                    aria-pressed="false"
+                    onclick="
+                      toggleMudo(this, 'volume-musica', 'valor-volume-musica')
+                    "
+                  >
+                    🎵
+                  </button>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input
+                  type="range"
+                  id="volume-musica"
+                  class="audio-slider"
+                  min="0"
+                  max="100"
+                  value="60"
+                  oninput="
+                    atualizarSlider(
+                      this,
+                      'fill-volume-musica',
+                      'valor-volume-musica',
+                    )
+                  "
+                />
+                <div
+                  class="slider-track-fill"
+                  id="fill-volume-musica"
+                  style="width: 60%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="audio-separador" aria-hidden="true"></div>
+
+            <div class="audio-item">
+              <div class="audio-item-header">
+                <label for="volume-efeitos" class="audio-label">
+                  <span aria-hidden="true">◈</span> Efeitos Sonoros
+                </label>
+                <div class="audio-controles-direita">
+                  <span class="audio-valor" id="valor-volume-efeitos"
+                    >100%</span
+                  >
+                  <button
+                    class="btn-mudo"
+                    id="mudo-efeitos"
+                    aria-label="Silenciar efeitos"
+                    aria-pressed="false"
+                    onclick="
+                      toggleMudo(this, 'volume-efeitos', 'valor-volume-efeitos')
+                    "
+                  >
+                    ⚡
+                  </button>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input
+                  type="range"
+                  id="volume-efeitos"
+                  class="audio-slider"
+                  min="0"
+                  max="100"
+                  value="100"
+                  oninput="
+                    atualizarSlider(
+                      this,
+                      'fill-volume-efeitos',
+                      'valor-volume-efeitos',
+                    )
+                  "
+                />
+                <div
+                  class="slider-track-fill"
+                  id="fill-volume-efeitos"
+                  style="width: 100%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="audio-separador" aria-hidden="true"></div>
+
+            <div class="audio-rodape">
+              <span
+                class="audio-status"
+                id="audio-status"
+                role="status"
+                aria-live="polite"
+              >
+                <span class="status-dot status-ativo" aria-hidden="true"></span>
+                Sistema de áudio ativo
+              </span>
+              <button class="btn-reset-audio" onclick="resetarAudio()">
+                ↺ PADRÃO
+              </button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <nav class="config-nav" aria-label="Navegação de áudio">
+          <button
+            class="btn btn-secundario"
+            onclick="irPara('tela-configuracoes')"
+          >
+            <span aria-hidden="true">◀</span> Voltar
+          </button>
+        </nav>
+      </article>
+    </section>
+    <!---------------- TELA - CRÉDITOS------------->
+    <section id="tela-creditos" class="tela" aria-label="Créditos do jogo">
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <article class="card-creditos">
+        <header class="creditos-header">
+          <h2 class="titulo-tela">
+            <span class="titulo-icone" aria-hidden="true">⭐</span>
+            CRÉDITOS
+          </h2>
+        </header>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <div class="creditos-conteudo">
+          <p><strong>Data Planet v1.0.0</strong></p>
+          <p>Desenvolvido para o Projeto Rise UP</p>
+          <p>Governança de Dados na prática.</p>
+          <br />
+          <div class="creditos-audio">
+            <p>
+              Sound Effect by
+              <a
+                href="https://pixabay.com/users/samuelfjohanns-1207793/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=122132"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Samuel F. Johanns</a
+              >
+            </p>
+            <p>
+              from
+              <a
+                href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=122132"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Pixabay</a
+              >
+            </p>
+          </div>
+        </div>
+
+        <div class="separador" aria-hidden="true"></div>
+
+        <nav class="creditos-nav" aria-label="Navegação">
+          <button
+            class="btn btn-secundario"
+            onclick="irPara('tela-configuracoes')"
+          >
+            <span aria-hidden="true">◀</span> Voltar
           </button>
         </nav>
       </article>
