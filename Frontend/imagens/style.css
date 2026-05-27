@@ -1831,9 +1831,44 @@ body {
   font-size: 0.65rem;
   color: var(--cor-texto-dim);
   border: 1px dashed var(--cor-borda);
-  padding: var(--gap-sm);
-  background: rgba(0, 229, 255, 0.04);
+  padding: var(--gap-md);
+  background: rgba(0, 229, 255, 0.02);
   margin-top: var(--gap-sm);
+  text-align: left; /* Alinha à esquerda para a lista de itens ficar organizada */
+}
+
+.creditos-audio-titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 0.45rem;
+  color: var(--cor-secundaria);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--gap-sm);
+  text-shadow: 0 0 4px var(--cor-secundaria);
+  text-align: center;
+}
+
+.creditos-audio-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.creditos-audio-lista li {
+  font-family: var(--fonte-terminal);
+  color: var(--cor-texto-dim);
+  position: relative;
+  padding-left: 12px;
+}
+
+/* Adiciona um mini pixel/ponto antes de cada item da lista */
+.creditos-audio-lista li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: var(--cor-primaria);
+  font-size: 0.5rem;
+  top: -1px;
 }
 
 .creditos-conteudo a {

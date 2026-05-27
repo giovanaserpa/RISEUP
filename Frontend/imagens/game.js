@@ -958,6 +958,7 @@ function responder(btnClicado, posicao, correta, container) {
     }
 
     hpInimigo -= 34;
+    tocarEfeito("sfx-ataque-player");
 
     animarHit("batalha-sprite-inimigo");
   } else {
@@ -973,6 +974,7 @@ function responder(btnClicado, posicao, correta, container) {
     }
 
     hpJogador -= 34;
+    tocarEfeito("sfx-dano-player");
 
     animarHit("batalha-sprite-jogador");
   }
@@ -1048,7 +1050,7 @@ function mostrarVitoriaIntermediaria() {
       '<button class="btn btn-primario" onclick="proximoNivel()" aria-label="Próximo nível"><span aria-hidden="true">▶</span> PRÓXIMO NÍVEL</button>' +
       '<button class="btn btn-secundario" onclick="irPara(\'tela-inicial\')" aria-label="Voltar ao menu">◀ MENU</button>';
   }
-
+  tocarEfeito("sfx-vitoria");
   irPara("tela-erro");
 }
 
@@ -1150,6 +1152,7 @@ function finalizarBatalha(vitoria) {
         nomeJogador +
         "</strong>!<br>Você derrotou todos os 5 bosses e protegeu os dados!";
     }
+    tocarEfeito("sfx-vitoria");
   } else {
     if (icone) {
       icone.textContent = "⚠";
@@ -1167,6 +1170,7 @@ function finalizarBatalha(vitoria) {
         nomeJogador +
         "</strong>!";
     }
+    tocarEfeito("sfx-gameover");
   }
 
   if (botoes) {
@@ -1334,10 +1338,10 @@ function obterVolumeEfeitos() {
 var ultimoToqueHover = 0;
 var cooldownHover = 100;
 
-// Função para tocar o hover
+// ||Função para tocar o hover||
 function tocarHover() {
   var agora = Date.now();
-    if (agora - ultimoToqueHover < cooldownHover) {
+  if (agora - ultimoToqueHover < cooldownHover) {
     return;
   }
 
@@ -1345,9 +1349,9 @@ function tocarHover() {
   if (!somOriginal) return;
 
   var volumeFinal = obterVolumeEfeitos();
-  
+
   if (volumeFinal > 0) {
-    ultimoToqueHover = agora; 
+    ultimoToqueHover = agora;
     var somClone = somOriginal.cloneNode();
     somClone.volume = volumeFinal;
     somClone.play().catch(function (e) {});
@@ -1364,3 +1368,20 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.addEventListener("mouseenter", tocarHover);
   });
 });
+
+// ||Função genérica para tocar qualquer efeito sonoro com sobreposição fluida||
+function tocarEfeito(idElemento) {
+  var somOriginal = document.getElementById(idElemento);
+  if (!somOriginal) return;
+
+  var volumeFinal = obterVolumeEfeitos();
+
+  if (volumeFinal > 0) {
+    var somClone = somOriginal.cloneNode();
+    somClone.volume = volumeFinal;
+    somClone.play().catch(function (e) {});
+    somClone.onended = function () {
+      somClone = null;
+    };
+  }
+}
