@@ -927,6 +927,7 @@ function renderizarPerguntaAtual() {
     btn.onclick = function () {
       responder(btn, posicao, novaCorreta, container);
     };
+    btn.onmouseenter = tocarHover;
 
     container.appendChild(btn);
   });
@@ -1318,3 +1319,52 @@ function resetarAudio() {
     }, 2000);
   }
 }
+
+/* ---------------- SEÇÃO DO ÁUDIO ----------------- */
+// Função que calcula o volume baseado nos sliders de configuração
+function obterVolumeEfeitos() {
+  var btnMudoGeral = document.getElementById("mudo-geral");
+  var btnMudoEfeitos = document.getElementById("mudo-efeitos");
+
+  var mudoGeral =
+    btnMudoGeral && btnMudoGeral.getAttribute("aria-pressed") === "true";
+  var mudoEfeitos =
+    btnMudoEfeitos && btnMudoEfeitos.getAttribute("aria-pressed") === "true";
+
+  // Se o botão de mudo geral ou de efeitos estiver ativo, volume é 0
+  if (mudoGeral || mudoEfeitos) return 0;
+
+  var sliderGeral = document.getElementById("volume-geral");
+  var sliderEfeitos = document.getElementById("volume-efeitos");
+
+  var volGeral = sliderGeral ? sliderGeral.value / 100 : 0.8;
+  var volEfeitos = sliderEfeitos ? sliderEfeitos.value / 100 : 1.0;
+
+  // O volume final do efeito é a multiplicação do Geral pelo Específico
+  return volGeral * volEfeitos;
+}
+
+// Função para tocar o hover
+function tocarHover() {
+  var somOriginal = document.getElementById("sfx-hover");
+  if (!somOriginal) return;
+
+  var volumeFinal = obterVolumeEfeitos();
+
+  if (volumeFinal > 0) {
+    var somClone = somOriginal.cloneNode();
+    somClone.volume = volumeFinal;
+    somClone.play().catch(function (e) {});
+    somClone.onended = function () {
+      somClone = null;
+    };
+  }
+}
+
+// Atribui o som de hover aos botões quando o jogo carrega
+document.addEventListener("DOMContentLoaded", function () {
+  var botoes = document.querySelectorAll(".btn, .batalha-opcao");
+  botoes.forEach(function (btn) {
+    btn.addEventListener("mouseenter", tocarHover);
+  });
+});

@@ -321,7 +321,64 @@
         <div class="separador" aria-hidden="true"></div>
 
         <div class="config-lista">
-          <!-- Áudio -->
+          <!----------------CRÉDITOS------------->
+          <section
+            id="tela-creditos"
+            class="tela"
+            aria-label="Créditos do jogo"
+          >
+            <div class="scanlines" aria-hidden="true"></div>
+
+            <article class="card-creditos">
+              <header class="creditos-header">
+                <h2 class="titulo-tela">
+                  <span class="titulo-icone" aria-hidden="true">⭐</span>
+                  CRÉDITOS
+                </h2>
+              </header>
+
+              <div class="separador" aria-hidden="true"></div>
+
+              <div class="creditos-conteudo">
+                <p><strong>Data Planet v1.0.0</strong></p>
+                <p>Desenvolvido para o Projeto Rise UP</p>
+                <p>Governança de Dados na prática.</p>
+                <br />
+                <div class="creditos-audio">
+                  <p>
+                    Sound Effect by
+                    <a
+                      href="https://pixabay.com/users/samuelfjohanns-1207793/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=122132"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Samuel F. Johanns</a
+                    >
+                  </p>
+                  <p>
+                    from
+                    <a
+                      href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=122132"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Pixabay</a
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <div class="separador" aria-hidden="true"></div>
+
+              <nav class="creditos-nav" aria-label="Navegação">
+                <button
+                  class="btn btn-secundario"
+                  onclick="irPara('tela-configuracoes')"
+                >
+                  <span aria-hidden="true">◀</span> Voltar
+                </button>
+              </nav>
+            </article>
+          </section>
+          <!------------- Áudio ------------------>
           <div class="config-item">
             <button
               class="btn btn-config"
@@ -509,14 +566,7 @@
             </div>
           </div>
 
-          <button
-            class="btn btn-config"
-            onclick="
-              alert(
-                'Data Planet v1.0.0\nDesenvolvido para o Projeto Rise UP\nGovernança de Dados na prática.',
-              )
-            "
-          >
+          <button class="btn btn-config" onclick="irPara('tela-creditos')">
             <span class="config-icone" aria-hidden="true">⭐</span> CRÉDITOS
           </button>
         </div>
@@ -689,6 +739,12 @@
       </footer>
     </section>
 
+    <!--Audios e efeitos sonoros-->
+    <audio
+      id="sfx-hover"
+      src="audios/samuelfjohanns-computer-processing-sound-effects-short-click-select-03-122132.mp3"
+      preload="auto"
+    ></audio>
     <script src="game.js"></script>
   </body>
 </html>
