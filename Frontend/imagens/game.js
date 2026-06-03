@@ -11,6 +11,11 @@ var perguntaIdx = 0;
 var respondido = false;
 var perguntasRodada = [];
 
+// NOVAS VARIÁVEIS DE PONTUAÇÃO
+var scoreAtual = 0;
+var tempoInicioPergunta = 0;
+var tentativasPergunta = 0;
+
 /* ── SISTEMA DE NÍVEIS ── */
 var nivelAtual = 1;
 var totalNiveis = 5;
@@ -744,6 +749,8 @@ function iniciarBatalha() {
   hpInimigo = 100;
   perguntaIdx = 0;
   respondido = false;
+  scoreAtual = 0;
+  atualizarScoreHUD();
 
   var nivel = niveis[nivelAtual - 1];
 
@@ -884,6 +891,9 @@ function renderizarPerguntaAtual() {
 
   var dados = perguntasRodada[perguntaIdx];
 
+  tempoInicioPergunta = Date.now(); // Inicia o relógio da pergunta
+  tentativasPergunta = 0; // Reseta as tentativas falhas para esta pergunta
+
   var textoEl = document.getElementById("batalha-pergunta-texto");
 
   if (textoEl) {
@@ -949,8 +959,20 @@ function responder(btnClicado, posicao, correta, container) {
   var acertou = posicao === correta;
   var feedback = document.getElementById("batalha-feedback");
 
+  var tempoResposta = (Date.now() - tempoInicioPergunta) / 1000;
+  var pontosRecebidos = 0;
+
   if (acertou) {
     btnClicado.classList.add("correta");
+
+    // Penaliza 5 pontos por segundo passado e 40 por cada tentativa errada antes de acertar
+    let penalidadeTempo = Math.floor(tempoResposta) * 5;
+    let penalidadeErro = tentativasPergunta * 40;
+
+    // O mínimo que ele ganha por acertar é 20 pontos
+    pontosRecebidos = Math.max(20, 100 - penalidadeTempo - penalidadeErro);
+    scoreAtual += pontosRecebidos;
+    mostrarFloatingScore("+" + pontosRecebidos, true, btnClicado);
 
     if (feedback) {
       feedback.textContent = "✓ CORRETO! DANO CAUSADO AO INIMIGO!";
@@ -973,6 +995,13 @@ function responder(btnClicado, posicao, correta, container) {
       feedback.className = "batalha-feedback feedback-erro";
     }
 
+    pontosRecebidos = -20;
+    scoreAtual += pontosRecebidos;
+    if (scoreAtual < 0) scoreAtual = 0; // Impede score negativo
+
+    tentativasPergunta++; // Registra a falha para a penalidade máxima na próxima tentativa
+    mostrarFloatingScore(pontosRecebidos, false, btnClicado);
+
     hpJogador -= 34;
     tocarEfeito("sfx-dano-player");
 
@@ -980,6 +1009,8 @@ function responder(btnClicado, posicao, correta, container) {
   }
 
   atualizarHUD();
+
+  atualizarScoreHUD();
 
   setTimeout(function () {
     if (hpJogador <= 0) {
@@ -1130,6 +1161,7 @@ function animarHit(spriteId) {
 }
 
 function finalizarBatalha(vitoria) {
+  salvarPontuacaoLocal();
   var icone = document.getElementById("fim-icone");
   var titulo = document.getElementById("erro-titulo");
   var desc = document.getElementById("erro-desc");
@@ -1384,4 +1416,93 @@ function tocarEfeito(idElemento) {
       somClone = null;
     };
   }
+}
+
+/* ================ LÓGICA DE PONTUAÇÃO E RANKING ================ */
+
+function atualizarScoreHUD() {
+  var display = document.getElementById("batalha-score-display");
+  if (display) display.textContent = scoreAtual;
+}
+
+function mostrarFloatingScore(texto, positivo, botaoReferencia) {
+  var container = document.getElementById("floating-score-container");
+  if (!container || !botaoReferencia) return;
+
+  var rect = botaoReferencia.getBoundingClientRect();
+  var containerRect = container.getBoundingClientRect();
+
+  var span = document.createElement("span");
+  span.className =
+    "floating-score " + (positivo ? "floating-positivo" : "floating-negativo");
+  span.textContent = texto;
+
+  span.style.left = rect.left - containerRect.left + rect.width / 2 - 20 + "px";
+  span.style.top = rect.top - containerRect.top + "px";
+
+  container.appendChild(span);
+
+  setTimeout(function () {
+    span.remove();
+  }, 1000);
+}
+
+function salvarPontuacaoLocal() {
+  if (scoreAtual === 0) return;
+
+  var ranking = JSON.parse(localStorage.getItem("dataPlanetRanking")) || [];
+
+  var bonusFinal = hpJogador * 5;
+  var scoreFinalTotal = scoreAtual + bonusFinal;
+
+  ranking.push({ nome: nomeJogador, score: scoreFinalTotal });
+
+  // Ordena do maior para o menor e mantém o TOP 5
+  ranking.sort(function (a, b) {
+    return b.score - a.score;
+  });
+  ranking = ranking.slice(0, 5);
+
+  localStorage.setItem("dataPlanetRanking", JSON.stringify(ranking));
+}
+
+// Injeta os dados na tela antes de ir para ela
+function abrirRanking() {
+  var ranking = JSON.parse(localStorage.getItem("dataPlanetRanking")) || [];
+  var listaEl = document.getElementById("lista-ranking");
+
+  if (listaEl) {
+    listaEl.innerHTML = "";
+    if (ranking.length === 0) {
+      listaEl.innerHTML =
+        '<li class="ranking-item"><span class="rank-nome" style="text-align:center; width:100%;">BANCO DE DADOS VAZIO</span></li>';
+    } else {
+      ranking.forEach(function (jog, i) {
+        var posClass = "";
+        if (i === 0) posClass = "ranking-1";
+        else if (i === 1) posClass = "ranking-2";
+        else if (i === 2) posClass = "ranking-3";
+
+        var numFormatado = (i + 1).toString().padStart(2, "0");
+
+        listaEl.innerHTML +=
+          '<li class="ranking-item ' +
+          posClass +
+          '" aria-label="' +
+          (i + 1) +
+          'º lugar">' +
+          '<span class="rank-pos" aria-hidden="true">' +
+          numFormatado +
+          "</span>" +
+          '<span class="rank-nome">' +
+          jog.nome +
+          "</span>" +
+          '<span class="rank-score">' +
+          jog.score +
+          "</span>" +
+          "</li>";
+      });
+    }
+  }
+  irPara("tela-ranking");
 }

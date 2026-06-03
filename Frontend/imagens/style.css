@@ -1886,3 +1886,71 @@ body {
   display: flex;
   justify-content: center;
 }
+
+/* ── 21. SISTEMA DE PONTUAÇÃO (SCORE) ── */
+.score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.score-label {
+  font-size: 0.5rem;
+  color: var(--cor-texto-dim);
+  letter-spacing: 0.2em;
+  font-family: var(--fonte-pixel);
+}
+
+.score-valor {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  color: var(--cor-gold);
+  text-shadow: 0 0 8px var(--cor-gold);
+  transition: all 0.3s ease;
+}
+
+/* Área e Animação dos Pontos Flutuantes */
+.floating-score-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.floating-score {
+  position: absolute;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: bold;
+  animation: floatUp 1s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  opacity: 1;
+}
+
+.floating-positivo {
+  color: var(--cor-hp);
+  text-shadow: 0 0 8px var(--cor-hp);
+}
+
+.floating-negativo {
+  color: var(--cor-perigo);
+  text-shadow: 0 0 8px var(--cor-perigo);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  10% {
+    transform: translateY(-10px) scale(1.3);
+  }
+  100% {
+    transform: translateY(-50px) scale(1);
+    opacity: 0;
+  }
+}

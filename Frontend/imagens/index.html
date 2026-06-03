@@ -111,7 +111,7 @@
           </button>
           <button
             class="btn btn-menu btn-secundario"
-            onclick="irPara('tela-ranking')"
+            onclick="abrirRanking()"
             aria-label="Ver ranking"
           >
             <span class="btn-icone" aria-hidden="true">🏆</span> RANKING
@@ -619,14 +619,25 @@
       </div>
 
       <article class="card-batalha">
-        <header class="menu-header">
+       <!-- Container dos números flutuantes -->
+        <div id="floating-score-container" class="floating-score-container"></div>
+        
+        <header class="menu-header" style="align-items: center;">
           <div class="logo-container">
             <h2 class="titulo-tela">
               <span class="titulo-icone" aria-hidden="true">⚔</span> BATALHA
             </h2>
             <p class="subtitulo" id="batalha-nivel-hud">Governança de Dados</p>
           </div>
+          
+          <!-- NOVO: Display de Score -->
+          <div class="score-container" role="status" aria-live="polite">
+            <span class="score-label">SCORE</span>
+            <span id="batalha-score-display" class="score-valor">0</span>
+          </div>
         </header>
+
+        <div class="separador" aria-hidden="true"></div>
 
         <div class="separador" aria-hidden="true"></div>
 
