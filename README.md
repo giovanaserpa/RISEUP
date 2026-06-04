@@ -1,15 +1,15 @@
 # RISEUP
-projeto do Rise Up
 
-DATA PLANET — Como Rodar
-Requisitos
+DATA PLANET — Como Rodar  
+
+Requisitos:  
 Nenhum. O jogo roda direto no navegador, sem instalação.
 
-Opção 1 — Abrir direto (mais simples)
+Opção 1 — Abrir direto (mais simples):
 
-Baixe ou extraia todos os arquivos na mesma pasta
-Dê dois cliques no arquivo index.html
-Ele vai abrir no seu navegador padrão e o jogo já está funcionando
+- Baixe ou extraia todos os arquivos na mesma pasta
+- Dê dois cliques no arquivo index.html
+- Ele vai abrir no seu navegador padrão e o jogo já estará funcionando
 
 
 ⚠️ Alguns navegadores bloqueiam recursos locais por segurança. Se os sprites ou mapas não aparecerem, use a Opção 2.
@@ -18,16 +18,18 @@ Ele vai abrir no seu navegador padrão e o jogo já está funcionando
 Opção 2 — Servidor local (recomendado)
 Com VS Code (mais fácil)
 
-Instale a extensão Live Server no VS Code
-Clique com o botão direito no index.html
-Selecione "Open with Live Server"
-O jogo abre automaticamente em http://localhost:5500
+- Instale a extensão Live Server no VS Code
+- Clique com o botão direito no index.html
+- Selecione "Open with Live Server"
+- O jogo abre automaticamente em http://localhost:5500
 
-Caso não estaja conseguindo acessar e quer testar entra no link (atual host)
+Em caso de indisponibilidade de acesso, o ambiente pode ser acessado diretamente pelo link do host atual, disponibilizado abaixo.  
 https://riseupsquad07.netlify.app/
 
-Estrutura de arquivos necessária
-Todos os arquivos precisam estar na mesma pasta:
+Estrutura de arquivos -  
+
+Todos os arquivos devem estar na mesma pasta raiz do projeto:
+```
 data-planet/
 ├── index.html
 ├── style.css
@@ -43,14 +45,19 @@ data-planet/
 ├── mapa3.png
 ├── mapa4.png
 └── mapa5.png
+```
 
-Se algum arquivo estiver faltando ou em pasta diferente, o jogo abre mas os sprites e mapas não aparecem.
+⚠️ Os arquivos de imagem e script devem estar no mesmo diretório. Mover qualquer um deles para subpastas sem ajustar os caminhos no código causará erros de carregamento.
 
 
-Problemas comuns
-Imagens não carregam ao abrir com dois cliques
-→ Use a Opção 2 (servidor local). Alguns navegadores bloqueiam carregamento de arquivos locais por padrão.
-Tela em branco
+
+Problemas comuns:  
+
+- Imagens não carregam ao abrir com dois cliques:  
+→ Use a Opção 2 (servidor local). Alguns navegadores bloqueiam carregamento de arquivos locais por padrão.  
+
+- Tela em branco:  
 → Verifique se o index.html e o game.js estão na mesma pasta.
-Boss ou mapa não aparece em algum nível
+
+- Boss ou mapa não aparece em algum nível  
 → Confira se todos os arquivos .gif e .png estão presentes e com os nomes exatos listados acima.
