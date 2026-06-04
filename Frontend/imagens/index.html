@@ -201,31 +201,7 @@
 
         <section class="ranking-lista" aria-label="Lista de melhores jogadores">
           <ol class="lista-ranking" id="lista-ranking">
-            <li class="ranking-item ranking-1" aria-label="1º lugar">
-              <span class="rank-pos" aria-hidden="true">01</span>
-              <span class="rank-nome">AGENTE_ALFA</span>
-              <span class="rank-score">9.999</span>
-            </li>
-            <li class="ranking-item ranking-2" aria-label="2º lugar">
-              <span class="rank-pos" aria-hidden="true">02</span>
-              <span class="rank-nome">CTRL_ZERO</span>
-              <span class="rank-score">8.542</span>
-            </li>
-            <li class="ranking-item ranking-3" aria-label="3º lugar">
-              <span class="rank-pos" aria-hidden="true">03</span>
-              <span class="rank-nome">DATA_HUNTER</span>
-              <span class="rank-score">7.210</span>
-            </li>
-            <li class="ranking-item" aria-label="4º lugar">
-              <span class="rank-pos" aria-hidden="true">04</span>
-              <span class="rank-nome">FIREWALL_KID</span>
-              <span class="rank-score">6.100</span>
-            </li>
-            <li class="ranking-item" aria-label="5º lugar">
-              <span class="rank-pos" aria-hidden="true">05</span>
-              <span class="rank-nome">NULL_POINTER</span>
-              <span class="rank-score">5.888</span>
-            </li>
+            <li class="ranking-item" style="justify-content:center;color:var(--cor-texto-dim)">Nenhuma partida registrada ainda.</li>
           </ol>
         </section>
 
@@ -234,6 +210,9 @@
         <nav class="ranking-nav" aria-label="Navegação do ranking">
           <button class="btn btn-secundario" onclick="irPara('tela-inicial')">
             <span aria-hidden="true">◀</span> Voltar
+          </button>
+          <button class="btn btn-danger btn-pequeno" onclick="if(confirm('Limpar todo o ranking?')){localStorage.removeItem('dataplanet_ranking');renderizarRanking();}" aria-label="Limpar ranking">
+            🗑 Limpar
           </button>
         </nav>
       </article>

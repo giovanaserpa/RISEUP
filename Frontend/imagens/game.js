@@ -11,6 +11,145 @@ var perguntaIdx     = 0;
 var respondido      = false;
 var perguntasRodada = [];
 
+/* ── SISTEMA DE PONTUAÇÃO ── */
+var acertosRodada   = 0;       // acertos no nível atual
+var acertosTotal    = 0;       // acertos acumulados na run
+var tempoInicioQ    = 0;       // timestamp ao exibir cada pergunta
+var bonusVelocidade = 0;       // bônus acumulado de velocidade
+var RANKING_KEY     = 'dataplanet_ranking';
+
+/* ── SISTEMA DE ÁUDIO ── */
+var audioCtx        = null;
+var musicaEl        = null;
+var musicaIniciada  = false;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function getVolGeral()   { var s = document.getElementById('volume-geral');   return s ? s.value / 100 : 0.8; }
+function getVolMusica()  { var s = document.getElementById('volume-musica');  return s ? s.value / 100 : 0.6; }
+function getVolEfeitos() { var s = document.getElementById('volume-efeitos'); return s ? s.value / 100 : 1.0; }
+
+/* Música de fundo */
+function iniciarMusica() {
+  if (musicaIniciada) {
+    if (musicaEl && musicaEl.paused) {
+      musicaEl.play().catch(function() {});
+    }
+    return;
+  }
+  musicaIniciada = true;
+  musicaEl = new Audio('musica_jogo.m4a.mp4');
+  musicaEl.loop   = true;
+  musicaEl.volume = getVolGeral() * getVolMusica();
+  var promise = musicaEl.play();
+  if (promise !== undefined) {
+    promise.catch(function() {
+      musicaIniciada = false;
+      musicaEl = null;
+    });
+  }
+}
+
+function atualizarVolumeMusica() {
+  if (!musicaEl) return;
+  var muteGeral  = document.getElementById('mudo-geral');
+  var muteMusica = document.getElementById('mudo-musica');
+  var silenciado = (muteGeral  && muteGeral.getAttribute('aria-pressed')  === 'true')
+                || (muteMusica && muteMusica.getAttribute('aria-pressed') === 'true');
+  musicaEl.volume = silenciado ? 0 : Math.min(1, getVolGeral() * getVolMusica());
+}
+
+/* Efeitos sonoros via Web Audio API */
+function tocarSom(tipo) {
+  try {
+    var ctx = getAudioCtx();
+    var vol = getVolGeral() * getVolEfeitos();
+    if (vol <= 0) return;
+
+    var gain = ctx.createGain();
+    gain.connect(ctx.destination);
+
+    if (tipo === 'click') {
+      var osc = ctx.createOscillator();
+      osc.connect(gain);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.06);
+      gain.gain.setValueAtTime(vol * 0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.06);
+
+    } else if (tipo === 'acerto') {
+      [0, 0.12].forEach(function(delay, i) {
+        var o = ctx.createOscillator();
+        o.connect(gain);
+        o.type = 'square';
+        o.frequency.setValueAtTime(i === 0 ? 523 : 784, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol * 0.25, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.15);
+        o.start(ctx.currentTime + delay);
+        o.stop(ctx.currentTime + delay + 0.15);
+      });
+
+    } else if (tipo === 'erro') {
+      var osc2 = ctx.createOscillator();
+      osc2.connect(gain);
+      osc2.type = 'sawtooth';
+      osc2.frequency.setValueAtTime(300, ctx.currentTime);
+      osc2.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.25);
+      gain.gain.setValueAtTime(vol * 0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc2.start(ctx.currentTime);
+      osc2.stop(ctx.currentTime + 0.25);
+
+    } else if (tipo === 'hit') {
+      var bufSize = ctx.sampleRate * 0.15;
+      var buffer  = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      var data    = buffer.getChannelData(0);
+      for (var i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1);
+      var source  = ctx.createBufferSource();
+      source.buffer = buffer;
+      var filter  = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 200;
+      source.connect(filter);
+      filter.connect(gain);
+      gain.gain.setValueAtTime(vol * 0.5, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+      source.start(ctx.currentTime);
+      source.stop(ctx.currentTime + 0.15);
+
+    } else if (tipo === 'vitoria') {
+      [523, 659, 784, 1047].forEach(function(freq, i) {
+        var o = ctx.createOscillator();
+        o.connect(gain);
+        o.type = 'square';
+        o.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.13);
+        gain.gain.setValueAtTime(vol * 0.2, ctx.currentTime + i * 0.13);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.13 + 0.18);
+        o.start(ctx.currentTime + i * 0.13);
+        o.stop(ctx.currentTime + i * 0.13 + 0.18);
+      });
+
+    } else if (tipo === 'derrota') {
+      [392, 311, 262].forEach(function(freq, i) {
+        var o = ctx.createOscillator();
+        o.connect(gain);
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.22);
+        gain.gain.setValueAtTime(vol * 0.25, ctx.currentTime + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.28);
+        o.start(ctx.currentTime + i * 0.22);
+        o.stop(ctx.currentTime + i * 0.22 + 0.28);
+      });
+    }
+  } catch(e) {}
+}
+
 /* ── SISTEMA DE NÍVEIS ── */
 var nivelAtual = 1;
 var totalNiveis = 5;
@@ -84,66 +223,252 @@ var niveis = [
 ];
 
 /* ── PERGUNTAS ── */
+/* Organizadas por nível: nivel 1-5. O sorteio usa perguntas do nível atual. */
 var todasPerguntas = [
+
+  /* ── NÍVEL 1 ── */
   {
+    nivel: 1,
     texto: 'Qual lei brasileira regula a proteção de dados pessoais?',
     opcoes: ['LGPD', 'CDC', 'Marco Civil', 'GDPR'],
     correta: 0
   },
   {
+    nivel: 1,
     texto: 'O que significa o acrônimo LGPD?',
     opcoes: ['Lei Geral de Proteção de Dados', 'Lei Geral de Privacidade Digital', 'Lei Geral de Processamento de Dados', 'Lei Geral de Políticas Digitais'],
     correta: 0
   },
   {
-    texto: 'Qual princípio diz que dados devem ser coletados apenas na quantidade necessária?',
-    opcoes: ['Minimização', 'Transparência', 'Segurança', 'Necessidade'],
-    correta: 0
+    nivel: 1,
+    texto: 'Como a LGPD exige que os dados sejam coletados e descartados?',
+    opcoes: [
+      'Colete tudo e guarde nos racks para uso futuro.',
+      'Proibido armazenar qualquer dado; descarte imediatamente.',
+      'Colete apenas o necessário e elimine após a finalidade.',
+      'Reutilize qualquer dado sem novo consentimento.'
+    ],
+    correta: 2
   },
   {
+    nivel: 1,
+    texto: 'Quem intermedia conflitos entre TI e a área de negócios?',
+    opcoes: [
+      'Os administradores de banco de dados.',
+      'A diretoria executiva.',
+      'Os donos de cada setor.',
+      'O Data Steward e o Chief Data Officer.'
+    ],
+    correta: 3
+  },
+  {
+    nivel: 1,
+    texto: 'Qual a diferença entre gerenciar dados e gerenciar tecnologia?',
+    opcoes: [
+      'Dados foca em confiabilidade da informação; tecnologia foca na infraestrutura.',
+      'Não há diferença; TI sempre gerenciou estrategicamente os dados.',
+      'Gerenciar dados é outro nome para o SDLC.',
+      'Tecnologia cuida do significado; dados cuida da compra de servidores.'
+    ],
+    correta: 0
+  },
+
+  /* ── NÍVEL 2 ── */
+  {
+    nivel: 2,
     texto: 'Quem fiscaliza a LGPD no Brasil?',
     opcoes: ['ANPD', 'ANATEL', 'SERPRO', 'TCU'],
     correta: 0
   },
   {
+    nivel: 2,
     texto: 'O que é um dado sensível segundo a LGPD?',
     opcoes: ['Origem racial, saúde, biometria', 'Nome e e-mail', 'Endereço comercial', 'Número de telefone'],
     correta: 0
   },
   {
+    nivel: 2,
+    texto: 'Quem é o principal responsável pela qualidade e uso correto dos dados?',
+    opcoes: [
+      'O time de TI, que cuida de toda a infraestrutura.',
+      'O Data Steward, responsável pela qualidade e conformidade.',
+      'O estagiário que organiza as pastas no servidor.',
+      'Ninguém. Bons sistemas se gerenciam sozinhos.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 2,
+    texto: 'Quais etapas compõem o ciclo de vida dos dados?',
+    opcoes: [
+      'Download, instalação, atualização e reinicialização.',
+      'Apenas criação e exclusão.',
+      'Coleta, impressão e arquivamento físico.',
+      'Criação, armazenamento, uso, compartilhamento, arquivamento e descarte.'
+    ],
+    correta: 3
+  },
+  {
+    nivel: 2,
+    texto: 'Qual princípio da LGPD limita a coleta ao estritamente necessário?',
+    opcoes: [
+      'Princípio da transparência.',
+      'Princípio da segurança.',
+      'Princípio da necessidade.',
+      'Princípio da responsabilidade.'
+    ],
+    correta: 2
+  },
+
+  /* ── NÍVEL 3 ── */
+  {
+    nivel: 3,
     texto: 'Qual a principal função do DPO (Data Protection Officer)?',
     opcoes: ['Garantir conformidade com leis de proteção de dados', 'Desenvolver sistemas de segurança', 'Auditar sistemas financeiros', 'Gerenciar equipes de TI'],
     correta: 0
   },
   {
+    nivel: 3,
     texto: 'O que é pseudonimização de dados?',
     opcoes: ['Substituir identificadores por pseudônimos reversíveis', 'Apagar dados permanentemente', 'Criptografar com chave pública', 'Anonimizar irreversivelmente'],
     correta: 0
   },
   {
+    nivel: 3,
+    texto: 'Qual é a principal função de um Catálogo de Dados?',
+    opcoes: [
+      'Armazenar backups de arquivos antigos.',
+      'Organizar, localizar e documentar os dados da organização.',
+      'Proteger bancos de dados contra vírus.',
+      'Excluir dados duplicados automaticamente.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 3,
+    texto: 'Qual o principal benefício de um catálogo de dados?',
+    opcoes: [
+      'Dificultar o acesso para aumentar o mistério corporativo.',
+      'Ajudar usuários a encontrar, entender e confiar nos dados.',
+      'Deixar relatórios mais bonitos visualmente.',
+      'Substituir os bancos de dados da empresa.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 3,
+    texto: 'O que normalmente encontramos dentro de um catálogo de dados?',
+    opcoes: [
+      'Senhas e códigos secretos da empresa.',
+      'Metadados: origem, descrição, responsáveis e uso dos dados.',
+      'Imagens e vídeos armazenados na rede.',
+      'Jogos instalados nos computadores.'
+    ],
+    correta: 1
+  },
+
+  /* ── NÍVEL 4 ── */
+  {
+    nivel: 4,
     texto: 'Qual direito garante ao titular solicitar exclusão de seus dados?',
     opcoes: ['Direito à eliminação', 'Direito à portabilidade', 'Direito de acesso', 'Direito de retificação'],
     correta: 0
   },
   {
+    nivel: 4,
     texto: 'O que é a base legal do "legítimo interesse" na LGPD?',
     opcoes: ['Uso de dados para fins legítimos sem consentimento explícito', 'Interesse financeiro da empresa', 'Autorização judicial para coleta', 'Compartilhamento entre empresas parceiras'],
     correta: 0
   },
   {
+    nivel: 4,
+    texto: 'Qual o principal objetivo da governança de dados?',
+    opcoes: [
+      'Garantir que os computadores tenham RGB bonito.',
+      'Definir regras, responsabilidades e controle sobre os dados.',
+      'Substituir funcionários por robôs e impressoras.',
+      'Criar memes para melhorar o clima da empresa.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 4,
+    texto: 'Por que a qualidade dos dados importa na governança?',
+    opcoes: [
+      'Dados errados ajudam a empresa a viver perigosamente.',
+      'Dados confiáveis garantem tomadas de decisão corretas.',
+      'Deixam as planilhas mais coloridas.',
+      'Reduzem o peso físico do computador.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 4,
+    texto: 'Quem participa da governança de dados?',
+    opcoes: [
+      'Só o estagiário que sabe mexer no Excel.',
+      'Gestores, TI, analistas e responsáveis pelos dados.',
+      'Apenas técnicos que consertam impressoras.',
+      'Ninguém. Os dados se organizam sozinhos.'
+    ],
+    correta: 1
+  },
+
+  /* ── NÍVEL 5 ── */
+  {
+    nivel: 5,
     texto: 'Em quanto tempo uma empresa deve notificar a ANPD após incidente de segurança?',
     opcoes: ['Prazo razoável — recomendado 72 horas', '30 dias corridos', '7 dias úteis', 'Imediatamente, em tempo real'],
     correta: 0
+  },
+  {
+    nivel: 5,
+    texto: 'O que é integração de dados?',
+    opcoes: [
+      'Desligar todos os sistemas para economizar energia.',
+      'Unir dados de diferentes sistemas para trabalharem conectados.',
+      'Instalar internet mais rápida nos computadores.',
+      'Transformar todos os arquivos em PDF.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 5,
+    texto: 'O que é ETL dentro de um processo de integração?',
+    opcoes: [
+      'Um protocolo para desligar servidores remotamente.',
+      'O processo de extrair, transformar e carregar dados entre sistemas.',
+      'Um antivírus para bancos de dados corporativos.',
+      'Uma linguagem de programação para criar planilhas.'
+    ],
+    correta: 1
+  },
+  {
+    nivel: 5,
+    texto: 'Qual a vantagem de ter uma Fonte Única de Dados?',
+    opcoes: [
+      'Criar várias versões diferentes do mesmo relatório.',
+      'Garantir informações consistentes e confiáveis a todos os setores.',
+      'Impedir funcionários de acessar qualquer informação.',
+      'Salvar tudo em um único pendrive gigante.'
+    ],
+    correta: 1
   }
 ];
 
 /* ── ROTEAMENTO ── */
 function irPara(idTela) {
+  iniciarMusica();
   document.querySelectorAll('.tela').forEach(function(t) {
     t.classList.remove('ativa');
   });
   var alvo = document.getElementById(idTela);
   if (alvo) alvo.classList.add('ativa');
+  if (idTela === 'tela-ranking') renderizarRanking();
+}
+
+function irParaRanking() {
+  irPara('tela-ranking');
 }
 
 /* ── CADASTRO ── */
@@ -160,6 +485,8 @@ function confirmarCadastro() {
 
   if (erro) { erro.textContent = ''; erro.style.display = 'none'; }
   nomeJogador = nome.toUpperCase();
+  iniciarMusica();
+  tocarSom('click');
 
   var display = document.getElementById('nome-display');
   if (display) display.textContent = nomeJogador;
@@ -169,7 +496,10 @@ function confirmarCadastro() {
 
 /* ── NOVO JOGO / LOADING ── */
 function iniciarNovoJogo() {
-  nivelAtual = 1;
+  tocarSom('click');
+  nivelAtual      = 1;
+  acertosTotal    = 0;
+  bonusVelocidade = 0;
   irPara('tela-carregamento');
 
   var barra     = document.getElementById('barra-progresso');
@@ -273,6 +603,7 @@ function digitarTexto(el, texto, velocidade) {
 }
 
 function avancarDialogo() {
+  tocarSom('click');
   dialogoIndex++;
   if (dialogoIndex >= dialogoNivelDados.dialogos.length) {
     iniciarBatalha();
@@ -282,16 +613,21 @@ function avancarDialogo() {
 }
 
 function pularDialogo() {
+  tocarSom('click');
   iniciarBatalha();
 }
 
 /* ── BATALHA ── */
 function iniciarBatalha() {
-  hpJogador   = 100;
-  hpInimigo   = 100;
-  perguntaIdx = 0;
-  respondido  = false;
-  perguntasRodada = todasPerguntas.slice().sort(function() { return Math.random() - 0.5; });
+  hpJogador       = 100;
+  hpInimigo       = 100;
+  perguntaIdx     = 0;
+  respondido      = false;
+  acertosRodada   = 0;
+  perguntasRodada = todasPerguntas
+    .filter(function(p) { return p.nivel === nivelAtual; })
+    .slice()
+    .sort(function() { return Math.random() - 0.5; });
 
   var nivel = niveis[nivelAtual - 1];
 
@@ -348,6 +684,8 @@ function carregarPergunta() {
   var textoEl  = document.getElementById('batalha-pergunta-texto');
   if (textoEl) textoEl.textContent = dados.texto;
 
+  tempoInicioQ = Date.now();
+
   var feedback = document.getElementById('batalha-feedback');
   if (feedback) { feedback.textContent = ''; feedback.className = 'batalha-feedback'; }
 
@@ -382,13 +720,23 @@ function responder(btnClicado, posicao, correta, container) {
     btnClicado.classList.add('correta');
     if (feedback) { feedback.textContent = '✓ CORRETO! DANO CAUSADO AO INIMIGO!'; feedback.className = 'batalha-feedback feedback-acerto'; }
     hpInimigo -= 25;
+    acertosRodada++;
+    acertosTotal++;
+    /* Bônus de velocidade: até 500pts por resposta rápida (máx 10s) */
+    var tempoResposta = (Date.now() - tempoInicioQ) / 1000;
+    if (tempoResposta <= 10) {
+      bonusVelocidade += Math.round((1 - tempoResposta / 10) * 500);
+    }
     animarHit('batalha-sprite-inimigo');
+    tocarSom('acerto');
   } else {
     btnClicado.classList.add('errada');
     if (botoes[correta]) botoes[correta].classList.add('correta');
     if (feedback) { feedback.textContent = '✗ ERRADO! VOCÊ SOFREU DANO!'; feedback.className = 'batalha-feedback feedback-erro'; }
     hpJogador -= 20;
     animarHit('batalha-sprite-jogador');
+    tocarSom('erro');
+    setTimeout(function() { tocarSom('hit'); }, 120);
   }
 
   atualizarHUD();
@@ -429,6 +777,7 @@ function mostrarVitoriaIntermediaria() {
 }
 
 function proximoNivel() {
+  tocarSom('click');
   nivelAtual++;
   irPara('tela-carregamento');
 
@@ -460,7 +809,71 @@ function animarHit(spriteId) {
   el.addEventListener('animationend', function() { el.classList.remove('sprite-hit'); }, { once: true });
 }
 
+function calcularPontuacao(vitoria) {
+  /* Acertos × 200 + HP restante × 10 + nível × 300 + bônus velocidade */
+  var pontos = acertosTotal * 200
+             + Math.max(0, hpJogador) * 10
+             + nivelAtual * 300
+             + bonusVelocidade;
+  if (vitoria) pontos += 1000; /* bônus conclusão */
+  return pontos;
+}
+
+function salvarNoRanking(nome, pontos, nivelFinal) {
+  var ranking = [];
+  try {
+    var raw = localStorage.getItem(RANKING_KEY);
+    if (raw) ranking = JSON.parse(raw);
+  } catch(e) { ranking = []; }
+
+  ranking.push({ nome: nome, pontos: pontos, nivel: nivelFinal });
+  ranking.sort(function(a, b) { return b.pontos - a.pontos; });
+  ranking = ranking.slice(0, 10); /* guarda top 10 */
+
+  try { localStorage.setItem(RANKING_KEY, JSON.stringify(ranking)); } catch(e) {}
+  return ranking;
+}
+
+function carregarRanking() {
+  try {
+    var raw = localStorage.getItem(RANKING_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e) { return []; }
+}
+
+function renderizarRanking() {
+  var lista = document.getElementById('lista-ranking');
+  if (!lista) return;
+
+  var ranking = carregarRanking();
+
+  if (ranking.length === 0) {
+    lista.innerHTML = '<li class="ranking-item" style="justify-content:center;color:var(--cor-texto-dim)">Nenhuma partida registrada ainda.</li>';
+    return;
+  }
+
+  lista.innerHTML = '';
+  ranking.forEach(function(entry, i) {
+    var li = document.createElement('li');
+    var classe = 'ranking-item' + (i === 0 ? ' ranking-1' : i === 1 ? ' ranking-2' : i === 2 ? ' ranking-3' : '');
+    li.className = classe;
+    li.setAttribute('aria-label', (i + 1) + 'º lugar');
+    li.innerHTML =
+      '<span class="rank-pos" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<span class="rank-nome">' + entry.nome + '</span>' +
+      '<span class="rank-nivel" style="font-size:0.6em;color:var(--cor-texto-dim);margin-right:8px">NV.' + entry.nivel + '</span>' +
+      '<span class="rank-score">' + entry.pontos.toLocaleString('pt-BR') + '</span>';
+    lista.appendChild(li);
+  });
+}
+
 function finalizarBatalha(vitoria) {
+  var pontos    = calcularPontuacao(vitoria);
+  var ranking   = salvarNoRanking(nomeJogador, pontos, nivelAtual);
+  var posicao   = ranking.findIndex(function(e) { return e.nome === nomeJogador && e.pontos === pontos; }) + 1;
+
+  tocarSom(vitoria ? 'vitoria' : 'derrota');
+
   var icone  = document.getElementById('fim-icone');
   var titulo = document.getElementById('erro-titulo');
   var desc   = document.getElementById('erro-desc');
@@ -469,15 +882,25 @@ function finalizarBatalha(vitoria) {
   if (vitoria) {
     if (icone)  icone.textContent = '🏆';
     if (titulo) { titulo.textContent = 'MISSÃO CUMPRIDA!'; titulo.style.color = 'var(--cor-hp)'; titulo.style.textShadow = '0 0 12px var(--cor-hp)'; }
-    if (desc)   desc.innerHTML = 'Parabéns, <strong>' + nomeJogador + '</strong>!<br>Você derrotou todos os 5 bosses e protegeu os dados!';
+    if (desc)   desc.innerHTML =
+      'Parabéns, <strong>' + nomeJogador + '</strong>!<br>' +
+      'Você derrotou todos os 5 bosses e protegeu os dados!<br><br>' +
+      '<span style="color:var(--cor-hp);font-size:1.1em">⭐ PONTUAÇÃO: ' + pontos.toLocaleString('pt-BR') + '</span><br>' +
+      '<span style="color:var(--cor-texto-dim);font-size:0.75em">Acertos: ' + acertosTotal + ' | HP final: ' + Math.max(0, hpJogador) + ' | Ranking: #' + posicao + '</span>';
   } else {
     if (icone)  icone.textContent = '⚠';
     if (titulo) { titulo.textContent = 'FALHA NO SISTEMA'; titulo.style.color = 'var(--cor-perigo)'; titulo.style.textShadow = '0 0 12px var(--cor-perigo)'; }
-    if (desc)   desc.innerHTML = 'Seus dados foram comprometidos.<br>Tente novamente, <strong>' + nomeJogador + '</strong>!';
+    if (desc)   desc.innerHTML =
+      'Seus dados foram comprometidos.<br>' +
+      'Tente novamente, <strong>' + nomeJogador + '</strong>!<br><br>' +
+      '<span style="color:var(--cor-hp);font-size:1.1em">⭐ PONTUAÇÃO: ' + pontos.toLocaleString('pt-BR') + '</span><br>' +
+      '<span style="color:var(--cor-texto-dim);font-size:0.75em">Acertos: ' + acertosTotal + ' | Nível: ' + nivelAtual + ' | Ranking: #' + posicao + '</span>';
   }
 
   if (botoes) {
-    botoes.innerHTML = '<button class="btn btn-danger" onclick="irPara(\'tela-inicial\')" aria-label="Voltar para tela inicial">Voltar para tela inicial <span aria-hidden="true">▶</span></button>';
+    botoes.innerHTML =
+      '<button class="btn btn-primario" onclick="irParaRanking()" aria-label="Ver ranking">🏆 VER RANKING</button>' +
+      '<button class="btn btn-danger" onclick="irPara(\'tela-inicial\')" aria-label="Voltar para tela inicial">Voltar ao Menu <span aria-hidden="true">▶</span></button>';
   }
 
   irPara('tela-erro');
@@ -501,8 +924,9 @@ function toggleAudio(btn) {
 function atualizarSlider(slider, fillId, valorId) {
   var fill  = document.getElementById(fillId);
   var valor = document.getElementById(valorId);
-  if (fill)  fill.style.width    = slider.value + '%';
-  if (valor) valor.textContent   = slider.value + '%';
+  if (fill)  fill.style.width  = slider.value + '%';
+  if (valor) valor.textContent = slider.value + '%';
+  atualizarVolumeMusica();
 }
 
 function toggleMudo(btn, sliderId, valorId) {
@@ -525,6 +949,7 @@ function toggleMudo(btn, sliderId, valorId) {
     if (valor)  valor.textContent  = antes + '%';
     if (fill)   fill.style.width   = antes + '%';
   }
+  atualizarVolumeMusica();
 }
 
 function resetarAudio() {
@@ -552,4 +977,5 @@ function resetarAudio() {
       if (st) st.innerHTML = '<span class="status-dot status-ativo" aria-hidden="true"></span> Sistema de áudio ativo';
     }, 2000);
   }
+  atualizarVolumeMusica();
 }
