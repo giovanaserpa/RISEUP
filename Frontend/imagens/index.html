@@ -432,6 +432,27 @@
         <small>Proteja os dados. Enfrente as ameaças. Governe o digital.</small>
       </footer>
     </section>
+    <!-- ===================== TELA: DERROTA ===================== -->
+<section id="tela-derrota" class="tela" role="alertdialog" aria-labelledby="derrota-titulo">
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="glitch-bg erro-bg" aria-hidden="true"></div>
+
+  <article class="card-erro">
+    <div class="erro-icone" aria-hidden="true">💀</div>
+    <h2 class="erro-titulo" id="derrota-titulo">GAME OVER</h2>
+    <p class="erro-mensagem" id="derrota-desc">
+      Você foi derrotado.<br/>Os dados foram comprometidos.
+    </p>
+    <nav class="erro-botoes">
+      <button class="btn btn-danger" onclick="iniciarBatalha()">
+          ↺ Tentar novamente
+      </button>
+      <button class="btn btn-secundario" onclick="irPara('tela-inicial')">
+         ◀ Voltar ao menu
+</button>
+    </nav>
+  </article>
+</section>
 
     <script src="game.js"></script>
   </body>

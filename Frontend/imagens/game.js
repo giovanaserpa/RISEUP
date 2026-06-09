@@ -733,7 +733,7 @@ function responder(btnClicado, posicao, correta, container) {
     btnClicado.classList.add('errada');
     if (botoes[correta]) botoes[correta].classList.add('correta');
     if (feedback) { feedback.textContent = '✗ ERRADO! VOCÊ SOFREU DANO!'; feedback.className = 'batalha-feedback feedback-erro'; }
-    hpJogador -= 20;
+    hpJogador -= 25;
     animarHit('batalha-sprite-jogador');
     tocarSom('erro');
     setTimeout(function() { tocarSom('hit'); }, 120);
@@ -773,7 +773,7 @@ function mostrarVitoriaIntermediaria() {
       '<button class="btn btn-secundario" onclick="irPara(\'tela-inicial\')" aria-label="Voltar ao menu">◀ MENU</button>';
   }
 
-  irPara('tela-erro');
+  irPara('tela-erro'); // só vitória chega aqui agora
 }
 
 function proximoNivel() {
@@ -888,13 +888,10 @@ function finalizarBatalha(vitoria) {
       '<span style="color:var(--cor-hp);font-size:1.1em">⭐ PONTUAÇÃO: ' + pontos.toLocaleString('pt-BR') + '</span><br>' +
       '<span style="color:var(--cor-texto-dim);font-size:0.75em">Acertos: ' + acertosTotal + ' | HP final: ' + Math.max(0, hpJogador) + ' | Ranking: #' + posicao + '</span>';
   } else {
-    if (icone)  icone.textContent = '⚠';
-    if (titulo) { titulo.textContent = 'FALHA NO SISTEMA'; titulo.style.color = 'var(--cor-perigo)'; titulo.style.textShadow = '0 0 12px var(--cor-perigo)'; }
-    if (desc)   desc.innerHTML =
-      'Seus dados foram comprometidos.<br>' +
-      'Tente novamente, <strong>' + nomeJogador + '</strong>!<br><br>' +
-      '<span style="color:var(--cor-hp);font-size:1.1em">⭐ PONTUAÇÃO: ' + pontos.toLocaleString('pt-BR') + '</span><br>' +
-      '<span style="color:var(--cor-texto-dim);font-size:0.75em">Acertos: ' + acertosTotal + ' | Nível: ' + nivelAtual + ' | Ranking: #' + posicao + '</span>';
+    var derrotaDesc = document.getElementById('derrota-desc');
+    if (derrotaDesc) derrotaDesc.innerHTML = 'Seus dados foram comprometidos.<br>Tente novamente, <strong>' + nomeJogador + '</strong>!';
+    irPara('tela-derrota');
+    return;
   }
 
   if (botoes) {
